@@ -1,0 +1,360 @@
+.hero-main {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(24px, 3.5vh, 42px);
+}
+
+.hero-main::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18% 8% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #2449a844 0%, transparent 70%);
+  content: "";
+  pointer-events: none;
+  animation: hero-content-glow 5.5s ease-in-out infinite;
+}
+
+.hero-swiper .swiper-slide {
+  height: auto;
+}
+
+.hero-section {
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vh, 1rem);
+}
+
+.hero-section > .hero-main {
+  flex: 0 1 auto;
+}
+
+.hero-section > .hero-indicators {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  padding-bottom: 1rem;
+}
+
+.hero-orb {
+  --hero-orb-left-edge: 6%;
+  --hero-orb-right-edge: 88%;
+  --hero-orb-edge-opacity: 0.72;
+  --hero-orb-mid-opacity: 0.42;
+  --hero-orb-center-opacity: 0.28;
+  position: absolute;
+  z-index: 0;
+  top: 12%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: hero-orb-zigzag 12s ease-in-out infinite;
+}
+
+.hero-orb::after {
+  position: absolute;
+  inset: -13px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  opacity: 0.55;
+}
+
+.hero-orb-gold {
+  left: 6%;
+  color: #f0aa2f;
+  background: radial-gradient(circle at 35% 35%, #fff1bd, #f0aa2f 60%, #9a5c14);
+  box-shadow: 0 0 32px #f0aa2f99;
+}
+
+.hero-orb-blue {
+  left: 88%;
+  width: 20px;
+  height: 20px;
+  color: #54bfff;
+  background: radial-gradient(circle at 35% 35%, #e0f7ff, #54bfff 60%, #1459b1);
+  box-shadow: 0 0 32px #54bfffa6;
+  animation-name: hero-orb-zigzag-blue;
+  animation-duration: 13.6s;
+}
+
+@keyframes hero-orb-zigzag {
+  0%, 100% { left: var(--hero-orb-left-edge); top: 12%; transform: scale(0.9); opacity: var(--hero-orb-edge-opacity); }
+  25% { left: 29%; top: 62%; transform: scale(1.06); opacity: var(--hero-orb-mid-opacity); }
+  50% { left: 56%; top: 16%; transform: scale(1.16); opacity: var(--hero-orb-center-opacity); }
+  75% { left: var(--hero-orb-right-edge); top: 62%; transform: scale(1.06); opacity: var(--hero-orb-mid-opacity); }
+}
+
+@keyframes hero-orb-zigzag-blue {
+  0%, 100% { left: var(--hero-orb-right-edge); top: 62%; transform: scale(0.9); opacity: var(--hero-orb-edge-opacity); }
+  25% { left: 56%; top: 16%; transform: scale(1.06); opacity: var(--hero-orb-center-opacity); }
+  50% { left: 29%; top: 62%; transform: scale(1.16); opacity: var(--hero-orb-mid-opacity); }
+  75% { left: var(--hero-orb-left-edge); top: 12%; transform: scale(1.06); opacity: var(--hero-orb-center-opacity); }
+}
+
+@keyframes hero-ring-breathe {
+  0%, 100% { opacity: 0.72; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(-6px) scale(1.012); }
+}
+
+@keyframes hero-content-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.94); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+
+@keyframes hero-ring-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.hero-section .orbit-rings {
+  animation: hero-ring-breathe 8s ease-in-out infinite;
+}
+
+.hero-section .orbit-rings > span {
+  animation: hero-ring-rotate 48s linear infinite;
+}
+
+.hero-section .orbit-rings > span:nth-child(2) {
+  animation-duration: 64s;
+  animation-direction: reverse;
+}
+
+.hero-section .orbit-rings > span:nth-child(3) {
+  animation-duration: 80s;
+}
+
+@keyframes hero-title-shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.14); }
+}
+
+.hero-section .gradient-title {
+  animation: hero-title-shimmer 3.6s ease-in-out infinite;
+}
+
+@media (min-width: 1120px) {
+  .hero-section {
+    min-height: calc(100dvh - 88px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-section {
+    min-height: calc(100dvh - 82px);
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-section > .hero-main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    flex: 0 1 auto;
+    padding-top: 0;
+  }
+
+  .hero-section .hero-swiper,
+  .hero-section .swiper-slide,
+  .hero-section .swiper-slide > div {
+    width: 100%;
+  }
+
+  .hero-section .swiper-slide > div {
+    min-height: 0;
+  }
+
+  .hero-section .orbit-rings {
+    height: min(420px, 112vw);
+    mask-image: linear-gradient(transparent 0%, #000 28%, #000 100%);
+  }
+
+  .hero-section .orbit-rings > span {
+    border: 1.5px solid #91adff70;
+    animation-name: hero-mobile-ring-drift;
+    animation-duration: 8s;
+    animation-timing-function: ease-in-out;
+    animation-direction: normal;
+  }
+
+  .hero-section .orbit-rings > span:nth-child(2) {
+    top: 14%;
+    width: min(315px, 90vw);
+    animation-duration: 9s;
+    animation-delay: -4.5s;
+  }
+
+  .hero-section .orbit-rings > span:nth-child(3) {
+    top: 28%;
+    width: min(245px, 70vw);
+    animation-duration: 12s;
+    animation-delay: -5s;
+  }
+
+  .hero-section .orbit-rings > span:first-child {
+    width: min(385px, 110vw);
+  }
+
+  @keyframes hero-mobile-ring-drift {
+    0%, 100% { transform: translate3d(-10%, 0, 0) scale(0.98); opacity: 0.58; }
+    25% { transform: translate3d(6%, -10px, 0) scale(1.01); opacity: 0.8; }
+    50% { transform: translate3d(10%, 8px, 0) scale(1.02); opacity: 0.92; }
+    75% { transform: translate3d(-6%, -7px, 0) scale(1); opacity: 0.72; }
+  }
+
+  .hero-orb {
+    --hero-orb-left-edge: 3.5%;
+    --hero-orb-right-edge: 91%;
+    --hero-orb-edge-opacity: 0.58;
+    --hero-orb-mid-opacity: 0.28;
+    --hero-orb-center-opacity: 0.16;
+  }
+
+  .hero-orb-gold {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-orb-blue {
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    box-shadow: 0 0 42px #54bfffd9;
+    animation-name: hero-orb-mobile-drift;
+    animation-duration: 8s;
+  }
+
+  .hero-orb-blue::after {
+    inset: -14px;
+    opacity: 0.8;
+  }
+
+  .hero-section .hero-swiper {
+    margin-top: 0.75rem;
+  }
+
+  .hero-section .hero-main > p:first-child {
+    margin-block: 50px;
+  }
+
+  .hero-section h1 {
+    margin-block: 30px;
+    font-size: clamp(3rem, 10vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-section .swiper-slide > div > p {
+    margin-block: 30px;
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.005em;
+  }
+
+  .hero-section .swiper-slide > div > div {
+    margin-block: 50px;
+  }
+
+  .hero-section .swiper-slide > div > div > a {
+    min-height: 3.5rem;
+    margin-bottom: 30px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  @keyframes hero-orb-mobile-drift {
+    0%, 100% { left: 12%; top: 30%; transform: translate(-50%, -50%) scale(0.9); opacity: 0.62; }
+    25% { left: 84%; top: 48%; transform: translate(-50%, -50%) scale(1.1); opacity: 0.84; }
+    50% { left: 72%; top: 70%; transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+    75% { left: 20%; top: 60%; transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+  }
+
+  .hero-orb::after {
+    inset: -10px;
+  }
+
+  .hero-section > .hero-indicators {
+    width: 100%;
+    max-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .hero-indicators > p {
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-indicators > div {
+    margin-top: 0.375rem;
+  }
+
+  .hero-indicators button {
+    height: 2rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .hero-section {
+    min-height: calc(100dvh - 90px);
+    gap: 0.75rem;
+  }
+
+  .hero-main {
+    padding-top: 8px;
+  }
+
+  .hero-swiper {
+    margin-top: 12px;
+  }
+
+  .hero-section .swiper-slide > div {
+    min-height: 0;
+  }
+
+  .hero-section h1 {
+    font-size: clamp(2rem, 7vh, 3rem);
+    line-height: 1.05;
+  }
+
+  .hero-section .swiper-slide > div > p {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.25rem;
+  }
+
+  .hero-section .swiper-slide > div > div {
+    margin-top: 0.75rem;
+  }
+
+  .hero-section > .hero-indicators {
+    margin-top: 0;
+    padding-bottom: 0.25rem;
+  }
+
+  .hero-indicators > div {
+    margin-top: 0.25rem;
+  }
+
+  .hero-indicators button {
+    height: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section * {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .hero-main::before {
+    animation: none;
+  }
+}

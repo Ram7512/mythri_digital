@@ -1,0 +1,5 @@
+@keyframes guide-card-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}

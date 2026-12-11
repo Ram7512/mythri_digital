@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <linearGradient id="atm-shell" x1="423" x2="690" y1="70" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164C91"/>
+      <stop offset=".48" stop-color="#0B2C58"/>
+      <stop offset="1" stop-color="#06142C"/>
+    </linearGradient>
+    <linearGradient id="atm-screen" x1="462" x2="655" y1="114" y2="292" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D3771"/>
+      <stop offset="1" stop-color="#07172F"/>
+    </linearGradient>
+    <linearGradient id="atm-glass" x1="475" x2="642" y1="132" y2="268" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1C39"/>
+      <stop offset="1" stop-color="#07152B"/>
+    </linearGradient>
+    <linearGradient id="screen-line" x1="504" x2="623" y1="217" y2="217" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20C5FF"/>
+      <stop offset="1" stop-color="#0879D1"/>
+    </linearGradient>
+    <filter id="atm-shadow" width="1.5" height="1.6" x="-.25" y="-.25" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer>
+        <feFuncA slope=".38" type="linear"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="414" cy="315" r="248" fill="#0879D1" fill-opacity=".09"/>
+  <circle cx="414" cy="315" r="195" stroke="#8EDBFF" stroke-opacity=".14"/>
+  <circle cx="414" cy="315" r="145" stroke="#8EDBFF" stroke-opacity=".1"/>
+  <path d="M56 228c82-77 176-110 282-100M526 67c69 21 128 65 168 124M532 555c-71 38-149 53-232 40" stroke="#54BFFF" stroke-opacity=".25" stroke-linecap="round" stroke-dasharray="2 13" stroke-width="2"/>
+  <ellipse cx="469" cy="587" fill="#00102A" fill-opacity=".5" rx="270" ry="28"/>
+
+  <g filter="url(#atm-shadow)">
+    <path d="M463 68h205c19 0 34 15 34 34v431c0 20-16 36-36 36H449c-20 0-36-16-36-36V103c0-19 15-35 35-35h15Z" fill="url(#atm-shell)" stroke="#5CB8FF" stroke-opacity=".58" stroke-width="2"/>
+    <path d="M465 88h202c11 0 20 9 20 20v420c0 12-10 22-22 22H451c-12 0-22-10-22-22V110c0-12 10-22 22-22h14Z" stroke="#A3DFFF" stroke-opacity=".14" stroke-width="2"/>
+
+    <rect x="456" y="111" width="210" height="192" rx="18" fill="url(#atm-screen)" stroke="#47B6FF" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="472" y="128" width="178" height="158" rx="12" fill="url(#atm-glass)" stroke="#A9E3FF" stroke-opacity=".08"/>
+    <circle cx="490" cy="146" r="4" fill="#FCAF3C"/>
+    <path d="M503 146h68" stroke="#DDF5FF" stroke-linecap="round" stroke-opacity=".86" stroke-width="5"/>
+    <text x="489" y="180" fill="#9FC5E8" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2">MYTHRI DIGITAL ACCESS</text>
+    <rect x="489" y="194" width="145" height="57" rx="11" fill="#0B2850" stroke="#168FE1" stroke-opacity=".65"/>
+    <rect x="501" y="206" width="34" height="32" rx="8" fill="#0879D1"/>
+    <path d="M510 216h16m-16 7h16m-16 7h10" stroke="#D8F4FF" stroke-linecap="round" stroke-width="2"/>
+    <path d="M545 210h72m-72 11h49m-49 14h62" stroke="url(#screen-line)" stroke-linecap="round" stroke-width="4"/>
+    <path d="M489 270h72" stroke="#3C82B9" stroke-linecap="round" stroke-width="4"/>
+    <circle cx="643" cy="145" r="3" fill="#42D7C8"/>
+
+    <rect x="477" y="324" width="168" height="18" rx="9" fill="#031024" stroke="#37608E" stroke-width="2"/>
+    <path d="M489 333h142" stroke="#0B0F1C" stroke-linecap="round" stroke-width="4"/>
+    <rect x="493" y="359" width="133" height="81" rx="12" fill="#0A1E3D" stroke="#3C6695"/>
+    <g fill="#7397BE" fill-opacity=".9">
+      <rect x="507" y="372" width="20" height="11" rx="3"/>
+      <rect x="538" y="372" width="20" height="11" rx="3"/>
+      <rect x="569" y="372" width="20" height="11" rx="3"/>
+      <rect x="600" y="372" width="12" height="11" rx="3"/>
+      <rect x="507" y="393" width="20" height="11" rx="3"/>
+      <rect x="538" y="393" width="20" height="11" rx="3"/>
+      <rect x="569" y="393" width="20" height="11" rx="3"/>
+      <rect x="600" y="393" width="12" height="11" rx="3"/>
+      <rect x="507" y="414" width="20" height="11" rx="3"/>
+      <rect x="538" y="414" width="20" height="11" rx="3"/>
+      <rect x="569" y="414" width="20" height="11" rx="3"/>
+      <rect x="600" y="414" width="12" height="11" rx="3"/>
+    </g>
+    <rect x="483" y="460" width="153" height="45" rx="10" fill="#081A34" stroke="#3D6D9E"/>
+    <path d="M500 483h119" stroke="#0D2C54" stroke-linecap="round" stroke-width="11"/>
+    <circle cx="500" cy="483" r="4" fill="#FCAF3C"/>
+    <path d="M552 536h61" stroke="#496E96" stroke-linecap="round" stroke-width="4"/>
+  </g>
+
+  <circle cx="722" cy="253" r="6" fill="#FCAF3C"/>
+  <circle cx="730" cy="253" r="13" stroke="#FCAF3C" stroke-opacity=".3"/>
+  <circle cx="91" cy="197" r="5" fill="#27B8F2"/>
+  <circle cx="91" cy="197" r="13" stroke="#27B8F2" stroke-opacity=".28"/>
+</svg>

@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../assets/inter-tight-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-mythri-blue: #005eb9;
+  --color-mythri-gold: #f0aa2f;
+  --color-mythri-deep: #000;
+  --color-mythri-gray: #afb3c0;
+  --color-mythri-background: #12151f;
+  --color-mythri-text: #f6f7fb;
+  --color-mythri-link: #9ec5ff;
+  --font-sans: "Inter Tight", Inter, "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+  body { @apply m-0 min-h-screen bg-mythri-deep font-sans text-mythri-text antialiased; }
+  :focus-visible { outline: 2px solid var(--color-mythri-gold); outline-offset: 4px; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .journey-card-stage {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .journey-atm-card {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 86% 12%, #2871bc70, transparent 44%),
+      linear-gradient(145deg, #142646 0%, #0c1527 55%, #080c16 100%);
+  }
+
+  .journey-atm-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(circle at 100% 100%, #f0aa2f25, transparent 32%),
+      linear-gradient(120deg, transparent 44%, #ffffff08 45%, transparent 46%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .journey-card-chip {
+    display: grid;
+    width: 42px;
+    height: 32px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #f0c77888;
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, transparent 48%, #f0c77855 49% 51%, transparent 52%),
+      linear-gradient(0deg, transparent 48%, #f0c77855 49% 51%, transparent 52%),
+      linear-gradient(135deg, #e5ba6b, #9b713a);
+  }
+
+  .journey-card-chip span {
+    width: 18px;
+    height: 12px;
+    border: 1px solid #49371f99;
+    border-radius: 4px;
+  }
+
+  .service-card-perspective {
+    perspective: 1100px;
+  }
+
+  .service-card-inner {
+    position: relative;
+    height: 420px;
+    transform-style: preserve-3d;
+  }
+
+  .service-card-static {
+    height: 230px;
+    min-height: 230px;
+  }
+
+  .service-card-flippable {
+    height: 420px;
+  }
+
+  .service-card-content-sized {
+    display: grid;
+    height: auto;
+    min-height: 230px;
+  }
+
+  .service-card-content-sized .service-card-face {
+    grid-area: 1 / 1;
+    position: relative;
+    height: auto;
+    min-height: 230px;
+  }
+
+  .service-card-flippable .service-card-front,
+  .service-card-flippable .service-card-back {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .service-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .service-card-inner.is-flipped .service-card-front {
+    transform: rotateY(-180deg);
+  }
+
+  .service-card-inner.is-flipped .service-card-back {
+    transform: rotateY(0deg);
+  }
+
+  .service-card-static .service-card-face {
+    min-height: 230px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card-flippable .service-card-front,
+    .service-card-flippable .service-card-back {
+      transition-duration: 0ms;
+    }
+  }
+
+  .gradient-title {
+    color: #b6ceff;
+    background: linear-gradient(180deg, #f4f7ff 5%, #a7bbff 48%, #557cf9 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .ambient-indigo {
+    background:
+      radial-gradient(ellipse at 46% 100%, #151734 0%, transparent 65%),
+      radial-gradient(ellipse at 85% 75%, #1b1429 0%, transparent 53%),
+      #000;
+  }
+
+  .ambient-navy {
+    background: radial-gradient(ellipse at 50% 15%, #0b1227 0%, #060912 40%, #000 80%);
+  }
+
+  .lit-panel {
+    background:
+      radial-gradient(ellipse at 12% 0%, #16223c, transparent 54%),
+      linear-gradient(160deg, #131722, #101119);
+  }
+
+  .orbit-field {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse 48% 60% at 50% 97%, #1d3993 0%, #0c1737 49%, transparent 100%),
+      radial-gradient(ellipse 27% 43% at 50% 5%, #10182c, transparent 100%),
+      #000;
+  }
+
+  .inner-field {
+    background: radial-gradient(ellipse 35% 95% at 50% 0%, #15203a 0%, #0a0e19 48%, transparent 100%), #000;
+  }
+
+  .orbit-field::before,
+  .orbit-field::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+  }
+
+  .orbit-field::before {
+    background-image:
+      radial-gradient(circle, #adbcff52 0 1px, transparent 1.6px),
+      radial-gradient(circle, #d9e4ff65 0 0.6px, transparent 1.5px),
+      radial-gradient(circle, #b8cfff55 0 0.7px, transparent 1.4px);
+    background-position: 6px 13px, 47px 26px, 95px 77px;
+    background-size: 147px 129px, 83px 111px, 197px 163px;
+    mask-image: radial-gradient(ellipse 50% 62% at 50% 57%, #000, transparent);
+  }
+
+  .orbit-field::after {
+    inset: auto 0 0;
+    height: 370px;
+    background: linear-gradient(0deg, #000 0%, transparent 32%);
+  }
+
+  .orbit-rings {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    display: grid;
+    justify-items: center;
+    height: min(390px, 68vw);
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 30%, transparent 100%);
+  }
+
+  .orbit-rings > span {
+    position: absolute;
+    width: min(970px, 125vw);
+    aspect-ratio: 1;
+    border: 1px dashed #869cf03b;
+    border-radius: 50%;
+  }
+
+  .orbit-rings > span:nth-child(2) { top: 23%; width: min(780px, 101vw); }
+  .orbit-rings > span:nth-child(3) { top: 46%; width: min(590px, 77vw); }
+}
+
+.service-card-inner:hover .service-card-face {
+  border-color: var(--color-mythri-gold);
+}
+
+@media (max-height: 600px) {
+  .journey-story .journey-sticky-content {
+    padding-block: 0.5rem;
+  }
+
+  .journey-story .journey-section-heading {
+    margin-bottom: 0.5rem;
+  }
+
+  .journey-story .journey-section-heading h2 {
+    font-size: clamp(1.75rem, 4.7vh, 2.2rem);
+    line-height: 1.05;
+  }
+
+  .journey-story .journey-section-heading p {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+  }
+
+  .journey-story .journey-card-stage {
+    height: 240px;
+  }
+
+  .journey-story .journey-card-motion {
+    height: 220px;
+  }
+
+  .journey-story .journey-atm-card {
+    padding: 0.875rem;
+  }
+
+  .journey-story .journey-atm-card > div:nth-child(2) {
+    margin-top: 0.65rem;
+  }
+
+  .journey-story .journey-atm-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .journey-story .journey-atm-card > div:nth-child(2) > p:last-child {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .journey-story .journey-atm-card > div:last-child {
+    padding-top: 0.5rem;
+  }
+}
+
+
+
