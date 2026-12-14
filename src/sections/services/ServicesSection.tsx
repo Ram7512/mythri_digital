@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion, type Variants } from 'framer-motion'
 import { gsap } from 'gsap'
-import { Reveal, SectionHeading } from '../../components/SectionLayout'
-import { container, sectionSpace } from '../../components/sectionStyles'
+import { Reveal } from '../../components/SectionLayout'
+import { container, headingClass, sectionSpace } from '../../components/sectionStyles'
 import utilityPayment from '../../assets/service-cards/utility-payment.jpg'
 import educationStudent from '../../assets/service-cards/education-student.jpg'
 import personalTravel from '../../assets/service-cards/personal-travel.jpg'
@@ -62,6 +62,94 @@ const serviceFeatures: Record<string, string[]> = {
   'business-utility-bills': ['Electricity bills', 'Water bills', 'FASTag payments', 'Mobile recharge'],
   'business-credit-card': ['Credit card dues', 'Payment reference', 'Statement balance', 'Minimum due'],
   'business-pan': ['PAN application', 'PAN updates', 'Document checklist', 'Correction guidance'],
+}
+
+function ScrollRevealText({
+  text,
+  reducedMotion,
+  direction = 'up',
+  delay = 0,
+}: {
+  text: string
+  reducedMotion: boolean
+  direction?: 'up' | 'down'
+  delay?: number
+}) {
+  if (reducedMotion) return <>{text}</>
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: { transition: { delayChildren: delay, staggerChildren: 0.035 } },
+  }
+  const wordVariants: Variants = {
+    hidden: { backgroundSize: '0% 100%' },
+    visible: {
+      backgroundSize: ['0% 100%', '100% 100%', '0% 100%'],
+      transition: {
+        backgroundSize: { duration: 0.48, ease: 'easeOut' },
+        staggerChildren: 0.01,
+      },
+    },
+  }
+  const characterVariants: Variants = {
+    hidden: { opacity: 0, y: direction === 'up' ? 8 : -7 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.2, ease: 'easeOut' } },
+  }
+
+  return (
+    <m.span
+      aria-label={text}
+      className="services-showcase__text-reveal"
+      initial="hidden"
+      role="text"
+      variants={containerVariants}
+      viewport={{ once: true, amount: 0.65 }}
+      whileInView="visible"
+    >
+      {text.split(/(\s+)/).map((token, tokenIndex) => {
+        if (/^\s+$/.test(token)) return token
+        return (
+          <m.span
+            aria-hidden="true"
+            className="services-showcase__reveal-word"
+            key={`${token}-${tokenIndex}`}
+            variants={wordVariants}
+          >
+            {Array.from(token).map((character, characterIndex) => (
+              <m.span
+                aria-hidden="true"
+                key={`${character}-${characterIndex}`}
+                variants={characterVariants}
+              >
+                {character}
+              </m.span>
+            ))}
+          </m.span>
+        )
+      })}
+    </m.span>
+  )
+}
+
+function ServicesIntroText({ reducedMotion }: { reducedMotion: boolean }) {
+  return (
+    <div className="mx-auto max-w-[760px] text-center">
+      <h2 className={headingClass}>
+        <ScrollRevealText reducedMotion={reducedMotion} text="Everyday services for" />{' '}
+        <span className="gradient-title block">
+          <ScrollRevealText reducedMotion={reducedMotion} text="digital finance" />
+        </span>
+      </h2>
+      <p className="mx-auto mt-4 max-w-[53ch] text-pretty text-base leading-7 text-mythri-gray">
+        <ScrollRevealText
+          delay={0.12}
+          direction="down"
+          reducedMotion={reducedMotion}
+          text="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses."
+        />
+      </p>
+    </div>
+  )
 }
 
 function linkedAudience(): ServiceGroupKey | undefined {
@@ -163,7 +251,7 @@ export default function ServicesSection() {
     <section id="services" className="ambient-navy services-showcase">
       <div className={`${container} ${sectionSpace}`}>
         <Reveal className="services-showcase__intro mb-8 flex flex-col items-center gap-5 sm:mb-10">
-          <SectionHeading title="Everyday services for" accent="digital finance" description="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses." />
+          <ServicesIntroText reducedMotion={Boolean(reducedMotion)} />
           <div aria-label="Service audience" role="tablist" className="services-showcase__tabs inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             {groups.map((key, index) => (
               <button
@@ -278,8 +366,12 @@ export default function ServicesSection() {
                               transition={{ duration: reducedMotion ? 0 : 0.22, ease: 'easeOut' }}
                             >
                               <span className="service-showcase__eyebrow"><Icon aria-hidden="true" className="size-4" /> <span>MYTHRI DIGITECH</span></span>
-                              <h3 className="service-showcase__title">{title}</h3>
-                              <p className="service-showcase__summary">{summary}</p>
+                              <h3 className="service-showcase__title">
+                                <ScrollRevealText reducedMotion={Boolean(reducedMotion)} text={title} />
+                              </h3>
+                              <p className="service-showcase__summary">
+                                <ScrollRevealText delay={0.12} direction="down" reducedMotion={Boolean(reducedMotion)} text={summary} />
+                              </p>
                               <button
                                 aria-expanded={false}
                                 className="service-showcase__action"

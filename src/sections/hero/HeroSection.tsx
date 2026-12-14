@@ -184,7 +184,7 @@ export default function HeroSection() {
         return
       }
 
-      typingTimer.current = window.setTimeout(typeNextCharacter, 38)
+      typingTimer.current = window.setTimeout(typeNextCharacter, 72)
     }
 
     typingTimer.current = window.setTimeout(() => {
