@@ -1,45 +1,68 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
+import { gsap } from 'gsap'
 import { Reveal, SectionHeading } from '../../components/SectionLayout'
-import { container, surfaceCard, sectionSpace, textLink } from '../../components/sectionStyles'
-import billArt from '../../assets/visual-bill-payments.jpg'
-import educationArt from '../../assets/visual-education-payments.jpg'
-import financeArt from '../../assets/visual-business-finance.jpg'
-import localArt from '../../assets/visual-merchant-terminal.jpg'
-import transferArt from '../../assets/visual-domestic-transfer.jpg'
-import aadhaarArt from '../../assets/visual-aadhaar-banking.jpg'
+import { container, sectionSpace } from '../../components/sectionStyles'
+import utilityPayment from '../../assets/service-cards/utility-payment.jpg'
+import educationStudent from '../../assets/service-cards/education-student.jpg'
+import personalTravel from '../../assets/service-cards/personal-travel.jpg'
+import familyFinance from '../../assets/service-cards/family-finance.jpg'
+import taxPaperwork from '../../assets/service-cards/tax-paperwork.jpg'
+import moneyTransfer from '../../assets/service-cards/money-transfer.jpg'
+import cardReader from '../../assets/service-cards/card-reader.jpg'
+import mobileCommerceMan from '../../assets/service-cards/mobile-commerce-man.jpg'
+import fastagToll from '../../assets/service-cards/fastag-toll.jpg'
+import healthInsurance from '../../assets/service-cards/health-insurance.jpg'
+import municipalHall from '../../assets/service-cards/municipal-hall.jpg'
+import merchantPayment from '../../assets/service-cards/merchant-payment.jpg'
+import paymentTerminal from '../../assets/service-cards/payment-terminal.jpg'
+import boardingPass from '../../assets/service-cards/boarding-pass.jpg'
+import flightGate from '../../assets/service-cards/flight-gate.jpg'
+import identityDocument from '../../assets/service-cards/identity-document.jpg'
 import { serviceGroups } from '../../data/services'
 import { serviceTopics, topicId } from '../../data/navigation'
 import type { ServiceGroupKey } from '../../types/services'
+import '../../css/ServicesSection.css'
 
 const groups: ServiceGroupKey[] = ['primeCustomer', 'businesses']
 const artwork: Record<string, string> = {
-  'prime-utility-bills': billArt,
-  'prime-education-fees': educationArt,
-  'prime-loans': financeArt,
-  'business-dmt': transferArt,
-  'business-micro-atm': localArt,
-  'business-aeps': aadhaarArt,
+  'prime-utility-bills': utilityPayment,
+  'prime-education-fees': educationStudent,
+  'prime-travel': personalTravel,
+  'prime-loans': familyFinance,
+  'prime-insurance': healthInsurance,
+  'prime-wealth': taxPaperwork,
+  'prime-fastag': fastagToll,
+  'prime-municipal-tax': municipalHall,
+  'business-dmt': moneyTransfer,
+  'business-micro-atm': cardReader,
+  'business-aeps': paymentTerminal,
+  'business-travel': flightGate,
+  'business-insurance': identityDocument,
+  'business-utility-bills': merchantPayment,
+  'business-credit-card': mobileCommerceMan,
+  'business-pan': boardingPass,
 }
 
-const nonFlippingCards = new Set([
-  'prime-travel',
-  'prime-insurance',
-  'prime-wealth',
-  'prime-fastag',
-  'prime-municipal-tax',
-  'business-travel',
-  'business-insurance',
-  'business-utility-bills',
-  'business-credit-card',
-  'business-pan',
-])
-
-const contentSizedCards = new Set([
-  'business-utility-bills',
-  'business-credit-card',
-  'business-pan',
-])
+const serviceFeatures: Record<string, string[]> = {
+  'prime-utility-bills': ['Electricity', 'Water', 'Gas', 'Mobile recharge'],
+  'prime-education-fees': ['Admission fees', 'Tuition fees', 'Transport fees', 'Uniform fees'],
+  'prime-travel': ['Flight booking', 'Bus tickets', 'Hotel booking', 'Travel packages'],
+  'prime-loans': ['Personal loans', 'Business loans', 'MSME financing', 'Gold loans'],
+  'prime-insurance': ['Life insurance', 'Health insurance', 'Motor insurance', 'Travel insurance'],
+  'prime-wealth': ['Equity', 'Mutual funds', 'Exchange-traded funds', 'Systematic investment plans'],
+  'prime-fastag': ['New FASTag', 'FASTag recharge', 'Toll payments', 'Toll transaction history'],
+  'prime-municipal-tax': ['Local tax bills', 'Property tax dues', 'Property assessment lookup', 'Municipal payments'],
+  'business-dmt': ['Domestic remittances', 'Assisted money transfers', 'Beneficiary registration', 'Remittance status'],
+  'business-micro-atm': ['Cash withdrawal', 'Balance enquiry', 'Mini statement', 'Transaction receipt'],
+  'business-aeps': ['Cash withdrawal', 'Cash deposit', 'Balance enquiry', 'Mini statement'],
+  'business-travel': ['Flight booking', 'Bus tickets', 'Hotel booking', 'Travel packages'],
+  'business-insurance': ['Life insurance', 'Health insurance', 'Motor insurance', 'Travel insurance'],
+  'business-utility-bills': ['Electricity bills', 'Water bills', 'FASTag payments', 'Mobile recharge'],
+  'business-credit-card': ['Credit card dues', 'Payment reference', 'Statement balance', 'Minimum due'],
+  'business-pan': ['PAN application', 'PAN updates', 'Document checklist', 'Correction guidance'],
+}
 
 function linkedAudience(): ServiceGroupKey | undefined {
   const hash = window.location.hash
@@ -47,16 +70,83 @@ function linkedAudience(): ServiceGroupKey | undefined {
   if (hash.startsWith('#service-prime-')) return 'primeCustomer'
 }
 
+function linkedFeatureServiceId(): string | null {
+  return window.location.hash.slice(1).match(/^service-(.+?)--/)?.[1] ?? null
+}
+
 export default function ServicesSection() {
   const [active, setActive] = useState<ServiceGroupKey>(() => linkedAudience() ?? 'primeCustomer')
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
-  const [pinnedCard, setPinnedCard] = useState<string | null>(null)
+  const [activeFeatureId, setActiveFeatureId] = useState<string | null>(() => linkedFeatureServiceId())
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const reducedMotion = useReducedMotion()
+  const mediaRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const featureRefs = useRef<Record<string, HTMLUListElement | null>>({})
+  const overviewButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const focusAfterSwitch = useRef<{ id: string; panel: 'features' | 'overview' } | null>(null)
+
+  useEffect(() => {
+    const media = serviceGroups[active].services
+      .map(({ id }) => mediaRefs.current[id])
+      .filter((node): node is HTMLDivElement => Boolean(node))
+    if (reducedMotion || !media.length) return
+
+    const effects = media.map((element) => {
+      const image = element.querySelector('img')
+      if (!image) return null
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+        gsap.to(image, { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 0.95rem)', duration: 1.05, ease: 'power3.out' })
+        observer.disconnect()
+      }, { threshold: 0.15 })
+      const context = gsap.context(() => {
+        gsap.set(image, { scale: 1.1, clipPath: 'inset(5% 4% 0 4% round 0.95rem)' })
+        observer.observe(element)
+      }, element)
+      return { context, observer }
+    })
+    return () => effects.forEach((effect) => { effect?.observer.disconnect(); effect?.context.revert() })
+  }, [active, reducedMotion])
+
+  useEffect(() => {
+    if (!activeFeatureId || reducedMotion) return
+    const list = featureRefs.current[activeFeatureId]
+    if (!list) return
+    const context = gsap.context(() => {
+      gsap.fromTo(list.querySelectorAll('a'), { y: 14, autoAlpha: 0 }, {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.3,
+        stagger: 0.18,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }, list)
+    return () => context.revert()
+  }, [activeFeatureId, reducedMotion])
+
+  useEffect(() => {
+    const request = focusAfterSwitch.current
+    if (!request) return
+    if (request.panel === 'features' && activeFeatureId !== request.id) return
+    if (request.panel === 'overview' && activeFeatureId !== null) return
+    requestAnimationFrame(() => {
+      const target = request.panel === 'features'
+        ? featureRefs.current[request.id]?.querySelector('a')
+        : overviewButtonRefs.current[request.id]
+      target?.focus()
+    })
+    focusAfterSwitch.current = null
+  }, [activeFeatureId])
 
   useEffect(() => {
     function switchAudience() {
       const group = linkedAudience()
       if (group) setActive(group)
+      const featureServiceId = linkedFeatureServiceId()
+      setActiveFeatureId(featureServiceId)
+      if (featureServiceId) {
+        requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'auto' }))
+      }
     }
 
     window.addEventListener('hashchange', switchAudience)
@@ -66,22 +156,20 @@ export default function ServicesSection() {
   useEffect(() => {
     if (linkedAudience() !== active) return
     const target = document.getElementById(window.location.hash.slice(1))
-    const disclosure = target?.closest('details')
-    if (disclosure) disclosure.open = true
     target?.scrollIntoView({ behavior: 'auto' })
   }, [active])
 
   return (
-    <section id="services" className="ambient-navy">
+    <section id="services" className="ambient-navy services-showcase">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-8 flex flex-col items-center gap-5 sm:mb-10">
+        <Reveal className="services-showcase__intro mb-8 flex flex-col items-center gap-5 sm:mb-10">
           <SectionHeading title="Everyday services for" accent="digital finance" description="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses." />
-          <div aria-label="Service audience" role="tablist" className="inline-flex rounded-full border border-white/12 bg-[#10131c] p-1">
+          <div aria-label="Service audience" role="tablist" className="services-showcase__tabs inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             {groups.map((key, index) => (
               <button
                 aria-controls={`services-${key}`}
                 aria-selected={active === key}
-                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${active === key ? 'bg-mythri-blue text-white' : 'text-mythri-gray hover:text-white'}`}
+                className={`services-showcase__tab rounded-full px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${active === key ? 'is-active' : ''}`}
                 id={`tab-${key}`}
                 key={key}
                 onClick={() => setActive(key)}
@@ -103,64 +191,120 @@ export default function ServicesSection() {
           </div>
         </Reveal>
 
-        {groups.map((key) => {
-          const cards = [...serviceGroups[key].services].sort((a, b) => Number(Boolean(artwork[b.id])) - Number(Boolean(artwork[a.id])))
-          return (
-            <div aria-labelledby={`tab-${key}`} hidden={active !== key} id={`services-${key}`} key={key} role="tabpanel" tabIndex={0}>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-                {cards.map(({ id, title, summary, icon: Icon }, index) => {
-                  const flipped = hoveredCard === id || pinnedCard === id
-                  const isStaticCard = nonFlippingCards.has(id)
-                  const isContentSized = contentSizedCards.has(id)
-                  return (
-                    <article
-                      className={`service-card-perspective ${index === 3 || index === 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`}
-                      id={`service-${id}`}
-                      key={id}
-                      onMouseEnter={() => { if (!isStaticCard) setHoveredCard(id) }}
-                      onMouseLeave={() => { if (!isStaticCard) setHoveredCard(null) }}
-                    >
-                      <button
-                        aria-expanded={isStaticCard ? undefined : flipped}
-                        aria-label={isStaticCard ? title : `${title}: ${flipped ? 'hide' : 'show'} service details`}
-                        className={`service-card-inner block w-full rounded-[1.3rem] text-left ${isStaticCard ? (isContentSized ? 'service-card-content-sized' : 'service-card-static') : `service-card-flippable ${isContentSized ? 'service-card-content-sized' : ''} ${flipped ? 'is-flipped' : ''}`}`}
-                        onClick={() => {
-                          if (!isStaticCard) setPinnedCard((current) => current === id ? null : id)
-                        }}
-                        type="button"
-                      >
-                        <span className={`${surfaceCard} service-card-face service-card-front flex flex-col p-5 sm:p-6`}>
-                          {artwork[id] ? (
-                            <img alt="" className="mb-5 aspect-[1.75] w-full rounded-xl border border-white/9 object-cover" loading="lazy" src={artwork[id]} />
+        {groups.map((key) => (
+          <div aria-labelledby={`tab-${key}`} hidden={active !== key} id={`services-${key}`} key={key} role="tabpanel" tabIndex={0}>
+            <div className="services-showcase__grid">
+              {serviceGroups[key].services.map(({ id, title, summary, icon: Icon }, index) => {
+                const features = serviceFeatures[id] ?? serviceTopics[id] ?? []
+                const featuresVisible = activeFeatureId === id
+                const animateImage = (scale: number) => {
+                  if (reducedMotion) return
+                  const image = mediaRefs.current[id]?.querySelector('img')
+                  if (image) gsap.to(image, { scale, duration: 0.65, ease: 'power2.out', overwrite: 'auto' })
+                }
+
+                return (
+                  <m.article
+                    aria-label={title}
+                    className="service-showcase__card"
+                    id={`service-${id}`}
+                    initial={reducedMotion ? false : { opacity: 0, y: 22, scale: 0.94 }}
+                    key={id}
+                    onHoverStart={() => { animateImage(1.055); setActiveFeatureId(id) }}
+                    onHoverEnd={(event) => {
+                      animateImage(1)
+                      const card = event.currentTarget as HTMLElement | null
+                      const activeElement = document.activeElement as HTMLElement
+                      const focusedFeature = activeElement.matches(':focus-visible') && card?.querySelector('.service-showcase__features')?.contains(activeElement)
+                      if (!focusedFeature) setActiveFeatureId(null)
+                    }}
+                    transition={{ duration: reducedMotion ? 0 : 0.48, delay: reducedMotion ? 0 : index * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={reducedMotion ? undefined : { y: -7, scale: 1.012, transition: { duration: 0.24 } }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.992 }}
+                  >
+                    <div className="service-showcase__frame">
+                      <div className="service-showcase__media" ref={(node) => { mediaRefs.current[id] = node }}>
+                        <img alt="" className="service-showcase__image" decoding="async" loading="lazy" src={artwork[id]} />
+                        <span className="service-showcase__image-shade" />
+                        <span className="service-showcase__image-label">{String(index + 1).padStart(2, '0')} <i /> {serviceGroups[key].label}</span>
+                        <span aria-hidden="true" className="service-showcase__image-mark"><ArrowUpRight /></span>
+                      </div>
+                      <div className="service-showcase__content">
+                        <AnimatePresence initial={false} mode="sync">
+                          {featuresVisible ? (
+                            <m.div
+                              aria-hidden={!featuresVisible}
+                              className="service-showcase__feature-panel"
+                              key="features"
+                              initial={reducedMotion ? false : { opacity: 0, x: 12 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              exit={reducedMotion ? undefined : { opacity: 0, x: -10 }}
+                              onBlurCapture={(event) => {
+                                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveFeatureId(null)
+                              }}
+                              transition={{ duration: reducedMotion ? 0 : 0.22, ease: 'easeOut' }}
+                            >
+                              <span className="service-showcase__feature-label">SERVICE FEATURES</span>
+                              <ul aria-label={`${title} features`} className="service-showcase__features" ref={(node) => { featureRefs.current[id] = node }}>
+                                {features.map((feature) => (
+                                  <li key={feature}>
+                                    <a href={`#service-${id}--${topicId(feature)}`} id={`service-${id}--${topicId(feature)}`} tabIndex={featuresVisible ? 0 : -1}><span aria-hidden="true" />{feature}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                              <button
+                                aria-label={`Back to ${title} overview`}
+                                className="service-showcase__action service-showcase__action--back"
+                                disabled={!featuresVisible}
+                                onClick={(event) => {
+                                  if (event.currentTarget.matches(':focus-visible')) focusAfterSwitch.current = { id, panel: 'overview' }
+                                  setActiveFeatureId(null)
+                                }}
+                                type="button"
+                              >
+                                <ArrowUpRight aria-hidden="true" className="-rotate-45 size-4" /><span>Back to overview</span>
+                              </button>
+                            </m.div>
                           ) : (
-                            <span className="mb-3 grid size-11 place-items-center rounded-full bg-mythri-blue/35 text-mythri-link"><Icon aria-hidden="true" className="size-5" /></span>
+                            <m.div
+                              aria-hidden={featuresVisible}
+                              className="service-showcase__overview"
+                              key="overview"
+                              initial={reducedMotion ? false : { opacity: 0, x: -12 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              exit={reducedMotion ? undefined : { opacity: 0, x: 10 }}
+                              transition={{ duration: reducedMotion ? 0 : 0.22, ease: 'easeOut' }}
+                            >
+                              <span className="service-showcase__eyebrow"><Icon aria-hidden="true" className="size-4" /> <span>MYTHRI DIGITECH</span></span>
+                              <h3 className="service-showcase__title">{title}</h3>
+                              <p className="service-showcase__summary">{summary}</p>
+                              <button
+                                aria-expanded={false}
+                                className="service-showcase__action"
+                                disabled={featuresVisible}
+                                onClick={(event) => {
+                                  if (event.currentTarget.matches(':focus-visible')) focusAfterSwitch.current = { id, panel: 'features' }
+                                  setActiveFeatureId(id)
+                                }}
+                                ref={(node) => { overviewButtonRefs.current[id] = node }}
+                                type="button"
+                              >
+                                <span>Explore features</span><ArrowUpRight aria-hidden="true" className="size-4" />
+                              </button>
+                            </m.div>
                           )}
-                          <span className={`${title.length > 28 ? 'text-xl leading-tight sm:text-[1.35rem]' : 'text-[1.4rem] leading-tight sm:text-2xl'} font-medium`}>{title}</span>
-                          <span className="mt-2 text-[0.95rem] leading-6 text-mythri-gray">{summary}</span>
-                          {!isStaticCard && <span className={`mt-3 text-sm ${textLink}`}>View details <ChevronDown aria-hidden="true" className="-rotate-90 size-4" /></span>}
-                        </span>
-                        {!isStaticCard && (
-                          <span className={`${surfaceCard} service-card-face service-card-back flex flex-col p-5 sm:p-6`}>
-                            <span className="mb-2 text-base font-semibold leading-tight">{title}</span>
-                            <span className="grid gap-1.5 text-xs leading-5 text-mythri-gray">
-                              {serviceTopics[id]?.map((topic) => (
-                                <span className="rounded-lg bg-white/5 px-2.5 py-1.5" id={`service-${id}--${topicId(topic)}`} key={topic}>{topic}</span>
-                              ))}
-                            </span>
-                          </span>
-                        )}
-                      </button>
-                    </article>
-                  )
-                })}
-              </div>
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </m.article>
+                )
+              })}
             </div>
-          )
-        })}
+          </div>
+        ))}
       </div>
     </section>
   )
 }
-
-
-

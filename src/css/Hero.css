@@ -4,15 +4,402 @@
   padding-top: clamp(24px, 3.5vh, 42px);
 }
 
-.hero-main::before {
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  perspective: 1600px;
+}
+
+.hero-atm-card-scene {
   position: absolute;
-  z-index: -1;
-  inset: 18% 8% 0;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #2449a844 0%, transparent 70%);
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-atm-visual-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  transform-origin: center;
+}
+
+.hero-atm-composition {
+  position: relative;
+  top: clamp(32px, 7vh, 70px);
+  width: min(900px, 76vw);
+  aspect-ratio: 1.65;
+  transform-style: preserve-3d;
+}
+
+.hero-atm-card {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 0.68;
+  overflow: hidden;
+  border: 1px solid #d2f6ffad;
+  border-radius: clamp(18px, 2vw, 30px);
+  background:
+    radial-gradient(ellipse at 79% 4%, #6ce8c17a 0%, transparent 35%),
+    radial-gradient(ellipse at 6% 92%, #e5a2524a 0%, transparent 34%),
+    linear-gradient(138deg, #293a4d 0%, #111d2c 41%, #111923 70%, #172b35 100%);
+  box-shadow: inset 0 1px #ffffffa8, inset 0 -2px #02070ec9, 0 34px 65px #07131666, 0 0 42px #4bd7bb20;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.hero-atm-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 6px;
+  border: 1px solid #dbf5ff2b;
+  border-radius: inherit;
+  background:
+    linear-gradient(122deg, transparent 30%, #ffffff08 30.2%, transparent 30.5%),
+    radial-gradient(circle at 72% 63%, #c1e2ff16 0 1px, transparent 1.6px);
+  background-size: auto, 18px 18px;
   content: "";
   pointer-events: none;
-  animation: hero-content-glow 5.5s ease-in-out infinite;
+}
+
+.hero-atm-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(112deg, #ffffff12 0%, transparent 18% 76%, #7cf2d511);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-atm-card-back {
+  z-index: 0;
+  top: 8%;
+  left: 42%;
+  border-color: #dceaff9c;
+  background:
+    radial-gradient(ellipse at 82% 20%, #a7f8e76b, transparent 36%),
+    linear-gradient(135deg, #697d91 0%, #3b536d 42%, #1c364b 100%);
+  box-shadow: inset 0 1px #ffffffd9, inset 0 -2px #06101d66, 0 22px 54px #0713164a;
+}
+
+.hero-atm-card-front {
+  z-index: 1;
+  top: 21%;
+  left: 32%;
+  border-color: #e5f7ffc9;
+  background:
+    radial-gradient(ellipse at 78% 7%, #7df4d37d 0%, transparent 34%),
+    radial-gradient(ellipse at 8% 92%, #edbd7954 0%, transparent 33%),
+    linear-gradient(138deg, #f1f5f8 0%, #c1cfdb 34%, #7f96aa 67%, #d6e5e2 100%);
+  box-shadow: inset 0 1px #ffffffed, inset 0 -2px #16304638, 0 34px 65px #0713164a, 0 0 40px #79e9cb2a;
+}
+
+.hero-atm-card-inlay {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #e6f4ff40;
+  border-radius: inherit;
+  box-shadow: inset 0 0 32px #08152422;
+}
+
+.hero-atm-card-back-brand {
+  position: absolute;
+  top: 13%;
+  left: 9%;
+  color: #edf7ffbb;
+  font-size: clamp(0.55rem, 0.85vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.hero-atm-card-back-mark {
+  position: absolute;
+  right: 9%;
+  bottom: -16%;
+  color: #eff8ff26;
+  font-size: clamp(8rem, 18vw, 15rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.14em;
+}
+
+.hero-atm-card-edge {
+  position: absolute;
+  right: 8%;
+  bottom: 17%;
+  width: 26%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c9f5ffc9, transparent);
+  box-shadow: 0 0 18px #8be8ffd1;
+}
+
+.hero-atm-card-orbit {
+  position: absolute;
+  z-index: 0;
+  top: -63%;
+  right: -14%;
+  width: 67%;
+  aspect-ratio: 1;
+  border: 1px solid #b6eaf64b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 48% 50%, #9debf80e 0 35%, transparent 65%);
+  box-shadow: 0 0 0 20px #c2f2ff06, 0 0 0 48px #c2f2ff04, inset 0 0 36px #a3e8ff17;
+  transform: rotate(-24deg);
+}
+
+.hero-atm-card-watermark {
+  position: absolute;
+  top: 21%;
+  right: 13%;
+  color: #12344721;
+  font-size: clamp(8rem, 19vw, 16rem);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.12em;
+  text-shadow: 0 2px #ffffff49;
+  transform: rotate(-12deg) translateZ(18px);
+}
+
+.hero-atm-card-brand {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  left: 9%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 16px);
+  color: #18364e;
+  font-size: clamp(0.72rem, 1.35vw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 10px #ffffffa8;
+}
+
+.hero-atm-emblem {
+  display: grid;
+  width: clamp(30px, 3.6vw, 46px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #d7f6ffbd;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #d2fbf2, #56b99e 52%, #205646);
+  box-shadow: inset 0 1px #fff, 0 5px 16px #030d1c66;
+  color: #123b32;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.12em;
+  text-shadow: 0 1px #ffffffb8;
+}
+
+.hero-atm-card-chip {
+  position: absolute;
+  top: 41%;
+  left: 10%;
+  display: block;
+  width: clamp(26px, 3.5vw, 40px);
+  aspect-ratio: 1.32;
+  border: 1px solid #fff1c4;
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg, transparent 30%, #80613d58 31% 32%, transparent 33% 67%, #80613d58 68% 69%, transparent 70%),
+    linear-gradient(0deg, transparent 30%, #80613d58 31% 32%, transparent 33% 67%, #80613d58 68% 69%, transparent 70%),
+    linear-gradient(135deg, #fff0bc, #c7a66d 60%, #8f784f);
+  box-shadow: inset 0 1px #fff, 0 5px 15px #06152966;
+}
+
+.hero-atm-card-chip i {
+  position: absolute;
+  inset: 28% 34%;
+  border: 1px solid #71552f88;
+  border-radius: 4px;
+}
+
+.hero-atm-card-chip b,
+.hero-atm-card-chip em {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #80613d58;
+}
+
+.hero-atm-card-chip b { left: 31%; }
+.hero-atm-card-chip em { right: 31%; }
+
+.hero-atm-card-contactless {
+  position: absolute;
+  top: 43%;
+  left: calc(10% + clamp(34px, 4.6vw, 52px));
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  transform: rotate(90deg);
+}
+
+.hero-atm-card-contactless i {
+  width: 7px;
+  height: 13px;
+  border: 1.5px solid #244864c9;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+
+.hero-atm-card-contactless i:nth-child(2) { height: 21px; }
+.hero-atm-card-contactless i:nth-child(3) { height: 29px; }
+
+.hero-atm-card-number {
+  position: absolute;
+  bottom: 17%;
+  right: 10%;
+  left: 10%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hero-atm-card-number i {
+  display: block;
+  width: clamp(12px, 2.2vw, 28px);
+  height: 3px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #284763b3, #54748a76);
+  box-shadow: 0 2px 6px #0615295c;
+}
+
+.hero-atm-coin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: clamp(122px, 17vw, 224px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ffffffd1;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.hero-atm-coin::before {
+  position: absolute;
+  inset: 6%;
+  border: 1px solid #ffffffa1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px #ffffff1a, inset 0 0 0 7px #07131644;
+  content: "";
+}
+
+.hero-atm-coin::after {
+  position: absolute;
+  inset: 17%;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffffff40, transparent 68%);
+  box-shadow: inset 0 3px 8px #ffffff40, inset 0 -7px 16px #07131659;
+  content: "";
+}
+
+.hero-atm-coin span {
+  z-index: 1;
+  color: #fff8e4;
+  font-family: Georgia, serif;
+  font-size: clamp(3.5rem, 6.2vw, 7rem);
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 2px 1px #fff9, 0 7px 18px #080e12a3;
+  transform: translateZ(26px);
+}
+
+.hero-atm-coin-rupee {
+  top: 21%;
+  left: -8%;
+  border-width: 3px;
+  border-color: #fff0bc;
+  background: radial-gradient(circle at 30% 22%, #fff6d7 0%, #d5a45c 36%, #815629 68%, #3e2d21 100%);
+  box-shadow: inset 0 3px #fff9df, inset 0 -9px 14px #302115b8, 0 16px 30px #06131675, 0 0 32px #f8b34b45;
+}
+
+.hero-atm-coin-dollar {
+  right: 4%;
+  bottom: 2%;
+  border-width: 3px;
+  border-color: #b8fff0;
+  background: radial-gradient(circle at 29% 20%, #ccfff0 0%, #47bda0 34%, #145c4d 67%, #092b29 100%);
+  box-shadow: inset 0 3px #e4fff4, inset 0 -9px 14px #041b1a, 0 18px 34px #04151288, 0 0 36px #52f0d35c;
+}
+
+.hero-atm-spark {
+  position: absolute;
+  z-index: 3;
+  width: 4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e8ffeb;
+  box-shadow: 0 0 8px 2px #d5ffea, 0 0 18px 5px #62eac5a1;
+  pointer-events: none;
+}
+
+.hero-atm-spark-one { top: 18%; left: 25%; }
+.hero-atm-spark-two { top: 34%; right: 21%; width: 3px; }
+.hero-atm-spark-three { bottom: 20%; left: 31%; width: 3px; }
+
+.hero-atm-card-detail {
+  position: absolute;
+  right: 9%;
+  bottom: 12%;
+  width: 17%;
+  height: 1px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #c2d9f4d9, #9debf8);
+  box-shadow: 0 0 18px #8dbff288;
+}
+
+.hero-atm-card-sheen {
+  position: absolute;
+  z-index: 2;
+  top: -40%;
+  left: -35%;
+  width: 23%;
+  height: 190%;
+  background: linear-gradient(90deg, transparent, #dceeff20, #ffffffa8, #9debf844, transparent);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.hero-main-intro-hidden,
+.hero-indicators-intro-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.hero-main-intro-hidden {
+  transition: opacity 600ms ease, transform 600ms ease, visibility 0s linear 600ms;
+}
+
+.hero-main-intro-visible,
+.hero-indicators-intro-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-indicators-intro-hidden {
+  transition: opacity 600ms ease, transform 600ms ease, visibility 0s linear 600ms;
 }
 
 .hero-swiper .swiper-slide {
@@ -20,6 +407,7 @@
 }
 
 .hero-section {
+  background: radial-gradient(ellipse 56% 58% at 50% 0%, #eaf2ff 0%, transparent 76%), #f8fafc;
   min-height: calc(100dvh - 76px);
   display: flex;
   flex-direction: column;
@@ -29,6 +417,54 @@
 
 .hero-section > .hero-main {
   flex: 0 1 auto;
+  max-width: min(1180px, 100%);
+}
+
+.hero-section h1 {
+  position: relative;
+  width: 100%;
+  max-width: 22ch;
+  color: #17263a;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+  text-shadow: none;
+}
+
+.hero-heading-reserve {
+  display: block;
+  visibility: hidden;
+}
+
+.hero-heading-copy {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+}
+
+.hero-typewriter-cursor {
+  display: inline-block;
+  width: 0.075em;
+  height: 0.82em;
+  margin-inline-start: 0.08em;
+  background: currentColor;
+  vertical-align: -0.03em;
+  -webkit-text-fill-color: #9d6a00;
+  animation: hero-cursor-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes hero-cursor-blink {
+  to { visibility: hidden; }
+}
+
+.hero-section .swiper-slide > div > p {
+  max-width: 60ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.65;
+  color: #1f2937;
+  text-shadow: none;
 }
 
 .hero-section > .hero-indicators {
@@ -38,101 +474,45 @@
   padding-bottom: 1rem;
 }
 
-.hero-orb {
-  --hero-orb-left-edge: 6%;
-  --hero-orb-right-edge: 88%;
-  --hero-orb-edge-opacity: 0.72;
-  --hero-orb-mid-opacity: 0.42;
-  --hero-orb-center-opacity: 0.28;
-  position: absolute;
-  z-index: 0;
-  top: 12%;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: hero-orb-zigzag 12s ease-in-out infinite;
-}
-
-.hero-orb::after {
-  position: absolute;
-  inset: -13px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  content: "";
-  opacity: 0.55;
-}
-
-.hero-orb-gold {
-  left: 6%;
-  color: #f0aa2f;
-  background: radial-gradient(circle at 35% 35%, #fff1bd, #f0aa2f 60%, #9a5c14);
-  box-shadow: 0 0 32px #f0aa2f99;
-}
-
-.hero-orb-blue {
-  left: 88%;
-  width: 20px;
-  height: 20px;
-  color: #54bfff;
-  background: radial-gradient(circle at 35% 35%, #e0f7ff, #54bfff 60%, #1459b1);
-  box-shadow: 0 0 32px #54bfffa6;
-  animation-name: hero-orb-zigzag-blue;
-  animation-duration: 13.6s;
-}
-
-@keyframes hero-orb-zigzag {
-  0%, 100% { left: var(--hero-orb-left-edge); top: 12%; transform: scale(0.9); opacity: var(--hero-orb-edge-opacity); }
-  25% { left: 29%; top: 62%; transform: scale(1.06); opacity: var(--hero-orb-mid-opacity); }
-  50% { left: 56%; top: 16%; transform: scale(1.16); opacity: var(--hero-orb-center-opacity); }
-  75% { left: var(--hero-orb-right-edge); top: 62%; transform: scale(1.06); opacity: var(--hero-orb-mid-opacity); }
-}
-
-@keyframes hero-orb-zigzag-blue {
-  0%, 100% { left: var(--hero-orb-right-edge); top: 62%; transform: scale(0.9); opacity: var(--hero-orb-edge-opacity); }
-  25% { left: 56%; top: 16%; transform: scale(1.06); opacity: var(--hero-orb-center-opacity); }
-  50% { left: 29%; top: 62%; transform: scale(1.16); opacity: var(--hero-orb-mid-opacity); }
-  75% { left: var(--hero-orb-left-edge); top: 12%; transform: scale(1.06); opacity: var(--hero-orb-center-opacity); }
-}
-
-@keyframes hero-ring-breathe {
-  0%, 100% { opacity: 0.72; transform: translateY(0) scale(1); }
-  50% { opacity: 1; transform: translateY(-6px) scale(1.012); }
-}
-
-@keyframes hero-content-glow {
-  0%, 100% { opacity: 0.35; transform: scale(0.94); }
-  50% { opacity: 0.8; transform: scale(1.06); }
-}
-
-@keyframes hero-ring-rotate {
-  to { transform: rotate(360deg); }
-}
-
-.hero-section .orbit-rings {
-  animation: hero-ring-breathe 8s ease-in-out infinite;
-}
-
-.hero-section .orbit-rings > span {
-  animation: hero-ring-rotate 48s linear infinite;
-}
-
-.hero-section .orbit-rings > span:nth-child(2) {
-  animation-duration: 64s;
-  animation-direction: reverse;
-}
-
-.hero-section .orbit-rings > span:nth-child(3) {
-  animation-duration: 80s;
-}
-
 @keyframes hero-title-shimmer {
   0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.14); }
+  50% { filter: brightness(1.025); }
 }
 
 .hero-section .gradient-title {
+  background: linear-gradient(180deg, #875700 0%, #704800 60%, #583800 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   animation: hero-title-shimmer 3.6s ease-in-out infinite;
+}
+
+.hero-section .hero-cta-contrast a {
+  border-color: #bd8313 !important;
+  background: #f4c64c !important;
+  color: #1c1b16 !important;
+  box-shadow: 0 8px 20px #70480026, inset 0 1px #fff7d4;
+  text-shadow: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.hero-section .hero-cta-contrast a:hover {
+  border-color: #9f6908 !important;
+  background: #e5ad2c !important;
+  box-shadow: 0 12px 24px #70480033, inset 0 1px #fff1bb;
+  transform: translateY(-2px);
+}
+
+.hero-section .hero-cta-contrast a:active {
+  transform: translateY(0);
+}
+
+.hero-section .hero-cta-contrast a > span {
+  background: #183550 !important;
+  color: #fff !important;
+}
+
+.hero-section .hero-cta-contrast a:hover > span {
+  background: #075aa6 !important;
 }
 
 @media (min-width: 1120px) {
@@ -141,8 +521,19 @@
   }
 }
 
+@media (max-width: 900px) {
+  .hero-atm-composition { top: 0; width: min(560px, 80vw); aspect-ratio: 1.65; }
+  .hero-atm-card { border-radius: clamp(16px, 2vw, 24px); }
+  .hero-atm-card-brand { gap: 7px; font-size: clamp(0.52rem, 1.6vw, 0.78rem); letter-spacing: 0.1em; }
+  .hero-atm-emblem { width: clamp(26px, 4vw, 36px); border-radius: 10px; }
+  .hero-atm-card-back-brand { font-size: 0.43rem; letter-spacing: 0.08em; }
+  .hero-atm-card-back-mark { font-size: clamp(5rem, 14vw, 7rem); }
+}
+
 @media (max-width: 520px) {
   .hero-section {
+    width: 100vw;
+    max-width: 100vw;
     min-height: calc(100dvh - 82px);
     justify-content: flex-start;
     gap: 0.75rem;
@@ -159,6 +550,21 @@
     padding-top: 0;
   }
 
+  .hero-atm-composition { top: 0; width: min(520px, 100vw); aspect-ratio: 1.65; }
+  .hero-atm-card { border-radius: 16px; }
+  .hero-atm-card-brand { gap: 3px; font-size: clamp(0.5rem, 2vw, 0.62rem); letter-spacing: 0.08em; }
+  .hero-atm-emblem { width: 25px; border-radius: 8px; }
+  .hero-atm-card-back-brand { font-size: 0.34rem; letter-spacing: 0.06em; }
+  .hero-atm-card-back-mark { font-size: clamp(4rem, 18vw, 5rem); }
+  .hero-atm-card-watermark { font-size: clamp(5rem, 24vw, 6rem); }
+  .hero-atm-card-orbit { box-shadow: 0 0 0 12px #c2f2ff08, 0 0 0 28px #c2f2ff06, inset 0 0 24px #a3e8ff1c; }
+  .hero-atm-coin { width: clamp(104px, 34vw, 142px); }
+  .hero-atm-coin span { font-size: clamp(3.25rem, 15vw, 4.5rem); }
+  .hero-atm-card-back { top: 10%; left: 41%; }
+  .hero-atm-card-front { top: 21%; left: 32%; }
+  .hero-atm-coin-rupee { left: 5%; }
+  .hero-atm-coin-dollar { right: 7%; }
+
   .hero-section .hero-swiper,
   .hero-section .swiper-slide,
   .hero-section .swiper-slide > div {
@@ -169,114 +575,40 @@
     min-height: 0;
   }
 
-  .hero-section .orbit-rings {
-    height: min(420px, 112vw);
-    mask-image: linear-gradient(transparent 0%, #000 28%, #000 100%);
-  }
-
-  .hero-section .orbit-rings > span {
-    border: 1.5px solid #91adff70;
-    animation-name: hero-mobile-ring-drift;
-    animation-duration: 8s;
-    animation-timing-function: ease-in-out;
-    animation-direction: normal;
-  }
-
-  .hero-section .orbit-rings > span:nth-child(2) {
-    top: 14%;
-    width: min(315px, 90vw);
-    animation-duration: 9s;
-    animation-delay: -4.5s;
-  }
-
-  .hero-section .orbit-rings > span:nth-child(3) {
-    top: 28%;
-    width: min(245px, 70vw);
-    animation-duration: 12s;
-    animation-delay: -5s;
-  }
-
-  .hero-section .orbit-rings > span:first-child {
-    width: min(385px, 110vw);
-  }
-
-  @keyframes hero-mobile-ring-drift {
-    0%, 100% { transform: translate3d(-10%, 0, 0) scale(0.98); opacity: 0.58; }
-    25% { transform: translate3d(6%, -10px, 0) scale(1.01); opacity: 0.8; }
-    50% { transform: translate3d(10%, 8px, 0) scale(1.02); opacity: 0.92; }
-    75% { transform: translate3d(-6%, -7px, 0) scale(1); opacity: 0.72; }
-  }
-
-  .hero-orb {
-    --hero-orb-left-edge: 3.5%;
-    --hero-orb-right-edge: 91%;
-    --hero-orb-edge-opacity: 0.58;
-    --hero-orb-mid-opacity: 0.28;
-    --hero-orb-center-opacity: 0.16;
-  }
-
-  .hero-orb-gold {
-    width: 18px;
-    height: 18px;
-  }
-
-  .hero-orb-blue {
-    left: 50%;
-    top: 50%;
-    width: 26px;
-    height: 26px;
-    box-shadow: 0 0 42px #54bfffd9;
-    animation-name: hero-orb-mobile-drift;
-    animation-duration: 8s;
-  }
-
-  .hero-orb-blue::after {
-    inset: -14px;
-    opacity: 0.8;
-  }
-
   .hero-section .hero-swiper {
     margin-top: 0.75rem;
   }
 
   .hero-section .hero-main > p:first-child {
-    margin-block: 50px;
+    margin-block: 0.75rem;
   }
 
   .hero-section h1 {
-    margin-block: 30px;
-    font-size: clamp(3rem, 10vw, 3.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    margin-block: 1rem;
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
   }
 
   .hero-section .swiper-slide > div > p {
-    margin-block: 30px;
-    font-size: 1rem;
-    line-height: 1.6;
+    width: 100%;
+    max-width: 36ch;
+    margin-block: 1.25rem;
+    font-size: clamp(1rem, 4.2vw, 1.125rem);
+    line-height: 1.55;
     letter-spacing: 0.005em;
   }
 
   .hero-section .swiper-slide > div > div {
-    margin-block: 50px;
+    margin-block: 1.5rem;
   }
 
   .hero-section .swiper-slide > div > div > a {
-    min-height: 3.5rem;
-    margin-bottom: 30px;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-  }
-
-  @keyframes hero-orb-mobile-drift {
-    0%, 100% { left: 12%; top: 30%; transform: translate(-50%, -50%) scale(0.9); opacity: 0.62; }
-    25% { left: 84%; top: 48%; transform: translate(-50%, -50%) scale(1.1); opacity: 0.84; }
-    50% { left: 72%; top: 70%; transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
-    75% { left: 20%; top: 60%; transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
-  }
-
-  .hero-orb::after {
-    inset: -10px;
+    min-height: 3.25rem;
+    margin-bottom: 0;
+    padding: 0.7rem 1.3rem;
+    font-size: 0.95rem;
   }
 
   .hero-section > .hero-indicators {
@@ -319,14 +651,14 @@
   }
 
   .hero-section h1 {
-    font-size: clamp(2rem, 7vh, 3rem);
+    font-size: clamp(2.5rem, 8vh, 5.5rem);
     line-height: 1.05;
   }
 
   .hero-section .swiper-slide > div > p {
     margin-top: 0.75rem;
-    font-size: 0.9rem;
-    line-height: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .hero-section .swiper-slide > div > div {
@@ -354,7 +686,53 @@
     animation-iteration-count: 1 !important;
   }
 
-  .hero-main::before {
-    animation: none;
+}
+
+/* Mobile-only layout: reserve a compact top visual area for the existing ATM intro. */
+@media (max-width: 520px) {
+  .hero-section {
+    min-height: calc(100svh - 82px);
+    gap: 0.25rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
   }
+
+  .hero-atm-card-scene {
+    inset: 0 0 auto;
+    height: calc(50svh - 41px);
+  }
+
+  .hero-atm-visual-stage {
+    height: 100%;
+  }
+
+  .hero-atm-composition {
+    top: 0;
+    width: min(420px, 100vw);
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .hero-section > .hero-main {
+    padding-top: calc(50svh - 41px);
+  }
+
+  .hero-section .hero-swiper { margin-top: 0.25rem; }
+  .hero-section .hero-main > p:first-child { margin-block: 0.35rem; }
+  .hero-section h1 { margin-block: 0.45rem; }
+  .hero-section .swiper-slide > div > p { margin-block: 0.65rem; }
+  .hero-section .swiper-slide > div > div { margin-block: 0.75rem; }
+}
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .hero-section { gap: 0.1rem; }
+  .hero-section .hero-main > p:first-child { margin-block: 0.2rem; }
+  .hero-section h1 { margin-block: 0.25rem; font-size: 1.8rem; line-height: 1.05; }
+  .hero-section .swiper-slide > div > p { margin-block: 0.4rem; font-size: 0.95rem; line-height: 1.4; }
+  .hero-section .swiper-slide > div > div { margin-block: 0.4rem; }
+  .hero-section .swiper-slide > div > div > a { min-height: 2.8rem; padding-block: 0.5rem; }
+  .hero-section > .hero-indicators { padding-bottom: 0; }
+  .hero-indicators > p { font-size: 0.72rem; line-height: 1rem; }
+  .hero-indicators > div { margin-top: 0.1rem; }
+  .hero-indicators button { height: 1.35rem; }
 }

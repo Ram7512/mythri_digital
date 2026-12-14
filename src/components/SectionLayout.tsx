@@ -12,7 +12,7 @@ export function SectionHeading({ label, title, accent, description, align = 'cen
 }) {
   return (
     <div className={`max-w-[760px] ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      {label && <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#223152] bg-[#10192c] px-3.5 py-1.5 text-xs font-medium text-mythri-link"><span aria-hidden="true" className="size-1.5 rounded-full bg-mythri-gold" />{label}</p>}
+      {label && <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-mythri-blue/20 bg-blue-50 px-3.5 py-1.5 text-xs font-medium text-mythri-link"><span aria-hidden="true" className="size-1.5 rounded-full bg-mythri-gold" />{label}</p>}
       <h2 className={headingClass}>{title}{accent && <> <span className={`gradient-title ${align === "center" ? "block" : ""}`}>{accent}</span></>}</h2>
       {description && <p className={`mt-4 max-w-[53ch] text-pretty text-base leading-7 text-mythri-gray ${align === 'center' ? 'mx-auto' : ''}`}>{description}</p>}
     </div>

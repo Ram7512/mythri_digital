@@ -1,7 +1,7 @@
-import street from '../assets/visual-merchant-terminal.jpg'
-import bills from '../assets/visual-bill-payments.jpg'
-import finance from '../assets/visual-business-finance.jpg'
-import merchant from '../assets/visual-domestic-transfer.jpg'
+import street from '../assets/local-finance-street.jpg'
+import bills from '../assets/assisted-digital-banking.jpg'
+import finance from '../assets/service-cards/family-finance.jpg'
+import merchant from '../assets/merchant-assisted-payments.jpg'
 import {
   Building2,
   Layers,
@@ -12,14 +12,14 @@ import type { WhyChooseUsContent } from '../types/whyChooseUs'
 
 export const whyChooseUsContent = {
   intro:
-    'Everyday banking can be difficult to access when services are spread across towns or require a long trip.',
+    'Finkeda is solving the everyday financial problems that rural India faces with simple, local-first rural financial services.',
   problemsHeading: 'What Problems Do We Solve',
   problems: [
     {
       id: 'small-town-digital-finance',
       title: 'Lack of Digital Finance in Small Towns',
       description:
-        'People in smaller towns may have limited access to nearby digital banking and payment services.',
+        'With micro ATMs & AePS, we’ve made advanced finance feel just like neighbourhood shopping.',
       imageSrc:
         street,
       imageAlt: 'Illustration of a merchant payment terminal',
@@ -28,7 +28,7 @@ export const whyChooseUsContent = {
       id: 'fragmented-financial-services',
       title: 'Fragmented Financial Services',
       description:
-        'Handling different banking and financial needs can require trips between towns and service locations.',
+        'Individuals from rural areas often need to travel to different villages for their banking and financial needs.',
       imageSrc:
         bills,
       imageAlt:
@@ -38,7 +38,7 @@ export const whyChooseUsContent = {
       id: 'investment-access',
       title: 'No Access to Investment Options',
       description:
-        'Investment and wealth-building choices can be difficult to find in small-town and rural communities.',
+        'There are limited wealth-building products available in small towns and rural regions.',
       imageSrc:
         finance,
       imageAlt: 'Illustrative business finance accessories',
@@ -47,7 +47,7 @@ export const whyChooseUsContent = {
       id: 'local-shop-income',
       title: 'Limited Income Opportunities for Local Shops',
       description:
-        'Local merchants often face narrow margins and have few additional ways to grow their income.',
+        'Local merchants not only deal with thin profit margins but also have limited income opportunities.',
       imageSrc:
         merchant,
       imageAlt: 'Illustration of linked payment devices',

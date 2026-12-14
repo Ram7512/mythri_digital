@@ -1,19 +1,17 @@
 import HeroSection from '../sections/hero/HeroSection'
 import ServicesSection from '../sections/services/ServicesSection'
-import WhyChooseUsSection from '../sections/why-choose-us/WhyChooseUsSection'
-import { AboutSection, AppSection, GuideSection, JourneySection, ReachSection } from '../sections/overview/OverviewSections'
-import { BlogSection, FAQSection } from '../sections/resources/ResourcesSections'
+import WhyChooseUsExperience from '../sections/why-choose-us/WhyChooseUsExperience'
+import { AboutSection, GuideSection, JourneySection, ReachSection } from '../sections/overview/OverviewSections'
+import { FAQSection } from '../sections/resources/ResourcesSections'
 
 export default function Home() {
   return (
     <>
       <HeroSection />
       <ServicesSection />
+      <WhyChooseUsExperience />
       <JourneySection />
-      <AppSection />
-      <WhyChooseUsSection />
       <GuideSection />
-      <BlogSection />
       <FAQSection />
       <ReachSection />
       <AboutSection />

@@ -10,17 +10,17 @@
 
 @theme {
   --color-mythri-blue: #005eb9;
-  --color-mythri-gold: #f0aa2f;
-  --color-mythri-deep: #000;
-  --color-mythri-gray: #afb3c0;
-  --color-mythri-background: #12151f;
-  --color-mythri-text: #f6f7fb;
-  --color-mythri-link: #9ec5ff;
+  --color-mythri-gold: #a66b00;
+  --color-mythri-deep: #f5f7fb;
+  --color-mythri-gray: #536176;
+  --color-mythri-background: #ffffff;
+  --color-mythri-text: #1d2939;
+  --color-mythri-link: #075ba7;
   --font-sans: "Inter Tight", Inter, "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
   body { @apply m-0 min-h-screen bg-mythri-deep font-sans text-mythri-text antialiased; }
   :focus-visible { outline: 2px solid var(--color-mythri-gold); outline-offset: 4px; }
   button, a { -webkit-tap-highlight-color: transparent; }
@@ -40,8 +40,9 @@
     position: relative;
     isolation: isolate;
     background:
-      radial-gradient(ellipse at 86% 12%, #2871bc70, transparent 44%),
-      linear-gradient(145deg, #142646 0%, #0c1527 55%, #080c16 100%);
+      radial-gradient(ellipse at 86% 12%, #dcecff 0%, transparent 44%),
+      linear-gradient(145deg, #ffffff 0%, #f2f7fd 55%, #eaf1f8 100%);
+    color: #1d2939;
   }
 
   .journey-atm-card::before {
@@ -147,27 +148,27 @@
   }
 
   .gradient-title {
-    color: #b6ceff;
-    background: linear-gradient(180deg, #f4f7ff 5%, #a7bbff 48%, #557cf9 100%);
+    color: #875700;
+    background: linear-gradient(180deg, #875700 0%, #704800 60%, #583800 100%);
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .ambient-indigo {
     background:
-      radial-gradient(ellipse at 46% 100%, #151734 0%, transparent 65%),
-      radial-gradient(ellipse at 85% 75%, #1b1429 0%, transparent 53%),
-      #000;
+      radial-gradient(ellipse at 46% 100%, #eaf2fb 0%, transparent 65%),
+      radial-gradient(ellipse at 85% 75%, #f5efff 0%, transparent 53%),
+      #f8fafc;
   }
 
   .ambient-navy {
-    background: radial-gradient(ellipse at 50% 15%, #0b1227 0%, #060912 40%, #000 80%);
+    background: radial-gradient(ellipse at 50% 15%, #eaf2fb 0%, #f5f7fb 48%, #ffffff 85%);
   }
 
   .lit-panel {
     background:
-      radial-gradient(ellipse at 12% 0%, #16223c, transparent 54%),
-      linear-gradient(160deg, #131722, #101119);
+      radial-gradient(ellipse at 12% 0%, #eaf2fb, transparent 54%),
+      linear-gradient(160deg, #ffffff, #f6f8fb);
   }
 
   .orbit-field {
@@ -175,13 +176,13 @@
     isolation: isolate;
     overflow: clip;
     background:
-      radial-gradient(ellipse 48% 60% at 50% 97%, #1d3993 0%, #0c1737 49%, transparent 100%),
-      radial-gradient(ellipse 27% 43% at 50% 5%, #10182c, transparent 100%),
-      #000;
+      radial-gradient(ellipse 48% 60% at 50% 97%, #e8f0ff 0%, #f2f6fc 49%, transparent 100%),
+      radial-gradient(ellipse 27% 43% at 50% 5%, #eaf2fb, transparent 100%),
+      #f8fafc;
   }
 
   .inner-field {
-    background: radial-gradient(ellipse 35% 95% at 50% 0%, #15203a 0%, #0a0e19 48%, transparent 100%), #000;
+    background: radial-gradient(ellipse 35% 95% at 50% 0%, #eaf2fb 0%, #f5f7fb 48%, transparent 100%), #ffffff;
   }
 
   .orbit-field::before,
@@ -195,9 +196,9 @@
 
   .orbit-field::before {
     background-image:
-      radial-gradient(circle, #adbcff52 0 1px, transparent 1.6px),
-      radial-gradient(circle, #d9e4ff65 0 0.6px, transparent 1.5px),
-      radial-gradient(circle, #b8cfff55 0 0.7px, transparent 1.4px);
+      radial-gradient(circle, #94afd244 0 1px, transparent 1.6px),
+      radial-gradient(circle, #7b9cc444 0 0.6px, transparent 1.5px),
+      radial-gradient(circle, #a2b8d644 0 0.7px, transparent 1.4px);
     background-position: 6px 13px, 47px 26px, 95px 77px;
     background-size: 147px 129px, 83px 111px, 197px 163px;
     mask-image: radial-gradient(ellipse 50% 62% at 50% 57%, #000, transparent);
@@ -206,7 +207,7 @@
   .orbit-field::after {
     inset: auto 0 0;
     height: 370px;
-    background: linear-gradient(0deg, #000 0%, transparent 32%);
+    background: linear-gradient(0deg, #f8fafc 0%, transparent 32%);
   }
 
   .orbit-rings {
@@ -225,7 +226,7 @@
     position: absolute;
     width: min(970px, 125vw);
     aspect-ratio: 1;
-    border: 1px dashed #869cf03b;
+    border: 1px dashed #8297b52b;
     border-radius: 50%;
   }
 
@@ -289,3 +290,376 @@
 
 
 
+/* Light surfaces for existing dark utility classes, without changing layout. */
+:root { color-scheme: light; }
+
+body {
+  background: #f5f7fb;
+  color: #1d2939;
+}
+
+header {
+  background: linear-gradient(90deg, #fff 12%, #f1f5fa 50%, #fff 88%) !important;
+  color: #1d2939 !important;
+}
+
+footer {
+  background: radial-gradient(ellipse at top left, #eaf2fb 0%, #f8fafc 48%, #fff 82%) !important;
+  color: #344256 !important;
+}
+
+main :is(.ambient-indigo, .ambient-navy, .inner-field, .lit-panel, .orbit-field) {
+  color: #1d2939;
+}
+
+main [class*="bg-[#0"],
+main [class*="bg-[#1"],
+main [class*="bg-[#2"],
+header [class*="bg-[#0"],
+header [class*="bg-[#1"] {
+  background-color: #fff !important;
+}
+
+main [class*="bg-black/"],
+header nav,
+footer [class*="bg-white/"] {
+  background-color: #fff !important;
+}
+
+main [class*="from-[#"] { --tw-gradient-from: #fff !important; }
+main [class*="via-[#"] { --tw-gradient-via: #f5f8fc !important; }
+main [class*="to-[#"] { --tw-gradient-to: #eaf1f8 !important; }
+
+main [class*="text-white"],
+header [class*="text-white"],
+footer [class*="text-white"] {
+  color: #344256 !important;
+}
+
+header button[class*="from-mythri-blue"],
+main [class~="bg-mythri-blue"] {
+  color: #fff !important;
+}
+
+[class*="border-white/"],
+[class*="border-[#253659"],
+[class*="border-[#223152"] {
+  border-color: #dbe3ed !important;
+}
+
+[class*="divide-white/"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e1e7ef !important;
+}
+
+main input,
+main select,
+main textarea {
+  border-color: #cbd5e1;
+  background-color: #fff;
+  color: #1d2939;
+}
+
+#metrics > div > div[class*="bg-[linear-gradient"] {
+  background-image: linear-gradient(90deg, #fff 24%, #fffffff0 48%, #ffffffb8 70%, transparent 100%) !important;
+}
+
+.journey-story [class*="bg-[radial-gradient"] {
+  background-image: radial-gradient(ellipse at center, #dceaff 0%, transparent 64%), linear-gradient(0deg, #f8fafc, transparent) !important;
+}
+
+@media (min-width: 1120px) {
+  header nav { background: transparent !important; }
+}
+
+@property --site-header-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.91;
+}
+.site-header {
+  --site-header-alpha: 0.91;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / var(--site-header-alpha)) 12%, rgb(241 245 250 / var(--site-header-alpha)) 50%, rgb(255 255 255 / var(--site-header-alpha)) 88%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+  transition: --site-header-alpha 320ms ease, backdrop-filter 320ms ease, box-shadow 320ms ease;
+}
+.site-header.is-scrolled {
+  --site-header-alpha: 0.83;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+.header-nav-item::after {
+  position: absolute;
+  right: auto;
+  bottom: 0.22rem;
+  left: 0.75rem;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #a66b00;
+  content: "";
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header-nav-item:hover::after,
+.header-nav-item:focus-visible::after { width: calc(100% - 1.5rem); }
+.header-dropdown {
+  max-height: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-0.375rem);
+  margin-top: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  pointer-events: none;
+  transition: max-height 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), margin 240ms ease, padding 240ms ease, border-width 240ms ease;
+}
+.header-dropdown.is-open {
+  max-height: calc(100dvh - 7rem) !important;
+  overflow-y: auto;
+  margin-top: 0.25rem !important;
+  padding: 0.5rem !important;
+  border-width: 1px !important;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.header-dropdown.is-nested.is-open {
+  max-height: calc(100dvh - 9rem) !important;
+  margin-top: 0 !important;
+  padding: 0 0.375rem !important;
+  border-width: 0 0 0 1px !important;
+}
+@media (min-width: 1120px) {
+  .header-nav-item::after { bottom: 0.28rem; left: 0.3rem; }
+  .header-nav-item:hover::after,
+  .header-nav-item:focus-visible::after { width: calc(100% - 0.6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-nav-item::after,
+  .header-dropdown { transition-duration: 0.01ms; }
+}
+
+/* Scoped finishing touches for existing sections; no global layout overrides. */
+#faq .faq-section__list { color: #1d2939; }
+#faq .faq-section__item { transition: background-color 220ms ease; }
+#faq .faq-section__item summary { transition: color 180ms ease, background-color 180ms ease; }
+#faq .faq-section__item summary:hover,
+#faq .faq-section__item summary:focus-visible { color: #075ba7; background: #f4f8fc; }
+#faq .faq-section__item[open] { background: #f8fafc; }
+#faq .faq-section__answer { color: #536176; }
+#faq a[href="/#contact"] {
+  min-width: 7.5rem;
+  justify-content: space-between;
+  border-color: #bd8313 !important;
+  color: #1c1b16 !important;
+  background-color: #f4c64c !important;
+  box-shadow: 0 8px 18px rgba(112, 72, 0, 0.16);
+}
+#faq a[href="/#contact"]:hover,
+#faq a[href="/#contact"]:focus-visible {
+  border-color: #9f6908 !important;
+  color: #1c1b16 !important;
+  background-color: #e5ad2c !important;
+}
+#faq a[href="/#contact"] > span { color: #17324d !important; background-color: #fff !important; }
+
+#about .banking-everyday__card { border-color: #dce3ec; }
+#about .banking-everyday__visual {
+  border-color: #dbe3ed !important;
+  background-color: #101624 !important;
+}
+#about .banking-everyday__visual > img { filter: saturate(1.08); }
+#about .banking-everyday__visual > .bg-linear-to-t {
+  background-image: linear-gradient(to top, rgba(8, 13, 25, 0.86), transparent 62%, rgba(0, 0, 0, 0.2)) !important;
+}
+#about .banking-everyday__visual > [class*="bg-[radial-gradient"] {
+  background-image: radial-gradient(ellipse at center, rgba(19, 39, 70, 0.4), transparent 64%), linear-gradient(0deg, #080d19, transparent) !important;
+}
+#about .banking-everyday__visual [class*="bg-[#0a"],
+#about .banking-everyday__visual [class*="bg-[#10"],
+#about .banking-everyday__visual [class*="bg-[#15"],
+#about .banking-everyday__visual [class*="bg-[#20"],
+#about .banking-everyday__visual [class*="bg-[#23"] {
+  background-color: #101b30 !important;
+}
+#about .banking-everyday__visual [class*="text-mythri-link"] { color: #65b8ef; }
+#about .banking-everyday__visual [class*="text-mythri-gold"] { color: #e6bd50; }
+
+#about.banking-video-showcase {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(242, 198, 74, 0.11), transparent 34rem),
+    linear-gradient(180deg, #fffdf6, #f7f9fc);
+}
+#about .banking-video-showcase__viewport {
+  overflow: hidden;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.55rem max(1.25rem, calc((100vw - 1320px) / 2)) 1.5rem;
+}
+#about .banking-video-showcase__track {
+  display: flex;
+  width: max-content;
+  animation: banking-video-marquee 42s linear infinite;
+  will-change: transform;
+}
+#about .banking-video-showcase__group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.15rem;
+  padding-right: 1.15rem;
+}
+#about .banking-video-showcase__card {
+  position: relative;
+  flex: 0 0 clamp(17rem, 25vw, 21.5rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(23, 38, 58, 0.12);
+  border-radius: 1.2rem;
+  background: #101624;
+  box-shadow: 0 18px 36px -25px rgba(23, 38, 58, 0.48);
+  will-change: transform, opacity;
+}
+#about .banking-video-showcase__thumbnail,
+#about .banking-video-showcase__player {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: #101624;
+  text-align: left;
+}
+#about .banking-video-showcase__thumbnail { cursor: pointer; }
+#about .banking-video-showcase__thumbnail > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+}
+#about .banking-video-showcase__youtube-thumbnail { z-index: 0; }
+#about .banking-video-showcase__shade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 24, 0.03) 18%, rgba(9, 14, 24, 0.9) 100%);
+  transition: opacity 320ms ease;
+}
+#about .banking-video-showcase__play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.65rem;
+  height: 3.65rem;
+  place-items: center;
+  padding-left: 0.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  color: #17263a;
+  background: linear-gradient(145deg, #ffe17a, #e9af26);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.75);
+  transform: translate(-50%, -50%);
+  transition: background-color 220ms ease, box-shadow 220ms ease, scale 220ms ease;
+}
+#about .banking-video-showcase__play svg { width: 1.25rem; height: 1.25rem; }
+#about .banking-video-showcase__copy {
+  position: absolute;
+  z-index: 3;
+  right: 1.1rem;
+  bottom: 1rem;
+  left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 300ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#about .banking-video-showcase__copy strong { font-size: 1.08rem; font-weight: 700; line-height: 1.22; }
+#about .banking-video-showcase__copy > span { max-width: 45ch; font-size: 0.84rem; font-weight: 450; line-height: 1.45; }
+#about .banking-video-showcase__thumbnail:hover > img,
+#about .banking-video-showcase__thumbnail:focus-visible > img { transform: scale(1.055); }
+#about .banking-video-showcase__thumbnail:hover .banking-video-showcase__shade,
+#about .banking-video-showcase__thumbnail:focus-visible .banking-video-showcase__shade { opacity: 1; }
+#about .banking-video-showcase__thumbnail:hover .banking-video-showcase__copy,
+#about .banking-video-showcase__thumbnail:focus-visible .banking-video-showcase__copy { opacity: 1; transform: translateY(0); }
+#about .banking-video-showcase__thumbnail:hover .banking-video-showcase__play,
+#about .banking-video-showcase__thumbnail:focus-visible .banking-video-showcase__play { scale: 1.06; }
+#about .banking-video-showcase__player iframe { width: 100%; height: 100%; border: 0; }
+#about .banking-video-showcase__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 1;
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: #17263a;
+  background: #fffdf6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+#about .banking-video-showcase__close svg { width: 1.1rem; height: 1.1rem; }
+#about .banking-video-showcase__viewport:hover .banking-video-showcase__track,
+#about .banking-video-showcase__viewport:focus-within .banking-video-showcase__track,
+#about.banking-video-showcase.is-video-playing .banking-video-showcase__track { animation-play-state: paused; }
+#about .banking-video-showcase__thumbnail:focus-visible,
+#about .banking-video-showcase__close:focus-visible { outline: 3px solid #d99a19; outline-offset: -4px; }
+@keyframes banking-video-marquee {
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  #about .banking-video-showcase__viewport { padding-inline: 1rem; }
+  #about .banking-video-showcase__group { gap: 0.8rem; padding-right: 0.8rem; }
+  #about .banking-video-showcase__card { flex-basis: min(78vw, 20rem); border-radius: 1rem; }
+  #about .banking-video-showcase__play { width: 3.2rem; height: 3.2rem; }
+  #about .banking-video-showcase__copy { right: 0.8rem; bottom: 0.75rem; left: 0.85rem; }
+  #about .banking-video-showcase__copy strong { font-size: 0.96rem; }
+  #about .banking-video-showcase__copy > span { font-size: 0.75rem; }
+}
+@media (hover: none) {
+  #about .banking-video-showcase__thumbnail:active > img { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .banking-video-showcase__track { animation: none; }
+  #about .banking-video-showcase__viewport { overflow-x: auto; }
+  #about .banking-video-showcase__thumbnail > img,
+  #about .banking-video-showcase__shade,
+  #about .banking-video-showcase__copy,
+  #about .banking-video-showcase__play { transition-duration: 0.01ms; }
+}
+
+.site-footer { position: relative; overflow: hidden; }
+.site-footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #bd8a12 22%, #76a9dc 50%, #bd8a12 78%, transparent);
+  content: "";
+}
+.site-footer > div { position: relative; }
+.site-footer nav h2 { color: #8b6108; }
+.site-footer a[href] { text-underline-offset: 3px; }
+.site-footer nav a:hover { transform: translateX(2px); }
+.site-footer__legal { border-color: #d9c58f; }
+@media (prefers-reduced-motion: reduce) {
+  .site-footer nav a { transform: none !important; }
+  #faq .faq-section__item,
+  #faq .faq-section__item summary { transition-duration: 0.01ms; }
+}

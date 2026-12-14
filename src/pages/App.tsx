@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { LazyMotion } from 'framer-motion'
 import BackToTop from '../components/BackToTop'
 import Footer from '../components/Footer'
@@ -8,7 +8,17 @@ import Home from './Home'
 const loadMotionFeatures = () => import('../components/motionFeatures').then((module) => module.default)
 
 export default function App() {
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const isHome = window.location.pathname === '/' || window.location.pathname.endsWith('/index.html')
+
+    if (isHome) {
+      // Treat a refreshed homepage as a fresh entry, even when its prior URL had a section hash.
+      if (window.location.hash) {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+
     function showSection() {
       const target = document.getElementById(window.location.hash.slice(1))
       if (!target) return
@@ -18,9 +28,23 @@ export default function App() {
       if (target.getClientRects().length) target.scrollIntoView({ behavior: 'auto' })
     }
 
-    showSection()
     window.addEventListener('hashchange', showSection)
-    return () => window.removeEventListener('hashchange', showSection)
+    const returnHomeToTop = () => {
+      if ((window.location.pathname === '/' || window.location.pathname.endsWith('/index.html')) && !window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+    }
+    const restoreHomeToTop = (event: PageTransitionEvent) => {
+      if (event.persisted && isHome) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+
+    window.addEventListener('popstate', returnHomeToTop)
+    window.addEventListener('pageshow', restoreHomeToTop)
+    return () => {
+      window.removeEventListener('hashchange', showSection)
+      window.removeEventListener('popstate', returnHomeToTop)
+      window.removeEventListener('pageshow', restoreHomeToTop)
+    }
   }, [])
 
   return (
@@ -31,8 +55,8 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <Home />
         </main>
+        <Footer />
       </LazyMotion>
-      <Footer />
       <BackToTop />
     </>
   )

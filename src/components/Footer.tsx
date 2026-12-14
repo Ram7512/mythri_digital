@@ -1,5 +1,6 @@
 import logo from '../assets/logo.png'
 import { container } from './sectionStyles'
+import { m, useReducedMotion } from 'framer-motion'
 
 const footerGroups = [
   {
@@ -34,14 +35,31 @@ const socialIcons = [
   { name: 'X', path: 'M17.3 4H20l-5.9 6.8L21 20h-5.4l-4.2-5.5L6.6 20H4l6.2-7.2L3.6 4h5.5l3.8 5zm-.9 14.5h1.5L8.3 5.5H6.7z' },
 ]
 
-const linkClass = 'inline-block rounded text-sm leading-6 text-mythri-gray transition-colors duration-200 hover:text-mythri-gold motion-reduce:transition-none'
+const linkClass = 'inline-block rounded text-sm leading-6 text-mythri-gray transition-colors duration-200 hover:text-mythri-blue motion-reduce:transition-none'
 
 export default function Footer() {
+  const reducedMotion = useReducedMotion()
+
   return (
-    <footer className="border-t border-white/10 bg-[radial-gradient(ellipse_at_top_left,#0b1428_0%,#05070e_34%,#000_72%)] text-white">
+    <m.footer
+      className="site-footer border-t border-slate-200 bg-[radial-gradient(ellipse_at_top_left,#eaf2fb_0%,#f8fafc_48%,#ffffff_82%)] text-slate-800"
+      initial={reducedMotion ? false : 'hidden'}
+      variants={{
+        hidden: { opacity: 0, y: 18 },
+        visible: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1], staggerChildren: reducedMotion ? 0 : 0.1 } },
+      }}
+      viewport={{ once: true, amount: 0.08 }}
+      whileInView={reducedMotion ? undefined : 'visible'}
+    >
       <div className={container}>
-        <div className="grid gap-x-10 gap-y-9 pt-12 pb-10 lg:grid-cols-[minmax(12rem,1fr)_3fr] lg:gap-12 lg:pt-16 lg:pb-14">
-          <div>
+        <m.div
+          className="grid gap-x-10 gap-y-9 pt-12 pb-10 lg:grid-cols-[minmax(12rem,1fr)_3fr] lg:gap-12 lg:pt-16 lg:pb-14"
+          variants={{
+            hidden: { opacity: 1 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.075, delayChildren: 0.12 } },
+          }}
+        >
+          <m.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: 'easeOut' } } }}>
             <a className="inline-flex rounded-xl bg-[#f6f7fb] px-3 py-2" href="/#home">
               <img alt="Mythri DigiTech Solutions Private Limited" className="h-auto w-22" height={585} src={logo} width={859} />
             </a>
@@ -51,7 +69,7 @@ export default function Footer() {
                 <li key={name}>
                   <span
                     aria-label={name}
-                    className="grid size-9 place-items-center rounded-full border border-white/12 bg-white/5 text-mythri-gray transition duration-200 hover:-translate-y-0.5 hover:border-mythri-gold/50 hover:bg-mythri-gold/10 hover:text-mythri-gold motion-reduce:transform-none motion-reduce:transition-none"
+                    className="grid size-9 place-items-center rounded-full border border-slate-200 bg-white text-mythri-gray transition duration-200 hover:-translate-y-0.5 hover:border-mythri-gold/50 hover:bg-mythri-gold/10 hover:text-mythri-blue motion-reduce:transform-none motion-reduce:transition-none"
                     role="img"
                     title={name}
                   >
@@ -62,9 +80,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </m.div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 sm:gap-x-6">
+          <m.div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 sm:gap-x-6" variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: 'easeOut' } } }}>
             {footerGroups.map(({ title, links }) => (
               <nav aria-label={title} className="min-w-0" key={title}>
                 <h2 className="mb-3 text-[0.7rem] font-semibold tracking-[0.12em] text-mythri-gold uppercase sm:mb-4">{title}</h2>
@@ -75,19 +93,19 @@ export default function Footer() {
                 </ul>
               </nav>
             ))}
-          </div>
-        </div>
+          </m.div>
+        </m.div>
 
-        <div className="grid items-center gap-x-6 gap-y-3 border-t border-mythri-gold py-5 text-sm text-mythri-gray md:grid-cols-3">
+        <m.div className="site-footer__legal grid items-center gap-x-6 gap-y-3 border-t border-mythri-gold py-5 text-sm text-mythri-gray md:grid-cols-3" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: reducedMotion ? 0 : 0.4 } } }}>
           <p>© {new Date().getFullYear()} Mythri DigiTech Solutions Private Limited</p>
           <p className="text-center">
             Designed by{' '}
-            <a className="rounded font-medium text-white transition-colors duration-200 hover:text-mythri-gold motion-reduce:transition-none" href="https://sunseaz.com" rel="noopener noreferrer" target="_blank">
+            <a className="rounded font-medium text-slate-800 transition-colors duration-200 hover:text-mythri-blue motion-reduce:transition-none" href="https://sunseaz.com" rel="noopener noreferrer" target="_blank">
               sunseaz.com
             </a>
           </p>
-        </div>
+        </m.div>
       </div>
-    </footer>
+    </m.footer>
   )
 }

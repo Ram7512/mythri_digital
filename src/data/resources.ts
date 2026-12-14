@@ -59,8 +59,6 @@ export const faqs = [
   ['What can a micro ATM do?', 'A micro ATM is a portable device that can be used for assisted banking. Cash withdrawals and balance enquiries depend on the service point and provider.'],
   ['What if an AePS transaction fails?', 'Keep the transaction reference and check the status with your bank or service provider. Reversal timelines depend on the transaction and provider.'],
   ['Can I pay utility bills digitally?', 'Digital payments can be used for supported billers, including electricity, water, gas, and mobile services. Review the account reference and amount before authorizing payment.'],
-  ['How can a merchant offer assisted services?', 'Merchant onboarding depends on the service provider. Confirm the supported services, documentation, and any equipment requirements before enrolling.'],
-  ['When are merchant commissions paid?', 'Commission eligibility, amounts, and payout schedules depend on the provider and merchant agreement.'],
   ['How can I check a payment?', 'Keep the receipt or transaction reference, then consult the transaction history or contact the provider that handled the payment.'],
 ]
 

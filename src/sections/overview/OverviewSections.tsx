@@ -1,15 +1,26 @@
-import { ArrowRight, Check, ClipboardCheck, CreditCard, Landmark, Store, WalletCards, Wifi } from 'lucide-react'
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowRight, ClipboardCheck, CreditCard, Play, Store, X } from 'lucide-react'
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import type { MotionValue } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import appImage from '../../assets/visual-mobile-banking.jpg'
-import merchantImage from '../../assets/visual-merchant-terminal.jpg'
+import type { PointerEvent as ReactPointerEvent } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import atmCardThumbnail from '../../assets/video-thumbnails/atm-card.jpg'
+import digitalBankingThumbnail from '../../assets/video-thumbnails/digital-banking.jpg'
+import digitalPaymentsThumbnail from '../../assets/video-thumbnails/upi-payments.jpg'
+import modernBankingThumbnail from '../../assets/video-thumbnails/modern-banking.jpg'
+import secureTransactionsThumbnail from '../../assets/video-thumbnails/secure-transactions.jpg'
+import merchantPhoto from '../../assets/merchant-assisted-payments.jpg'
+import bankingPhoto from '../../assets/assisted-digital-banking.jpg'
+import paymentGuidePhoto from '../../assets/digital-payments-guide.jpg'
+import transferGuidePhoto from '../../assets/visual-domestic-transfer.jpg'
+import financeGuidePhoto from '../../assets/visual-finance-guide.jpg'
 import reachImage from '../../assets/reach-banking-banner.jpg'
 import reachWideImage from '../../assets/reach-banking-wide.jpg'
-import transferImage from '../../assets/visual-domestic-transfer.jpg'
-import { ActionLink, Reveal, SectionHeading } from '../../components/SectionLayout'
-import { container, surfaceCard, sectionSpace } from '../../components/sectionStyles'
+import { Reveal, SectionHeading } from '../../components/SectionLayout'
+import { container, sectionSpace } from '../../components/sectionStyles'
 import '../../css/GuideSection.css'
+import '../../css/JourneySection.css'
 
 const milestones = [
   ['Local access', 'Neighborhood service points can reduce the distance people need to travel for everyday financial tasks.'],
@@ -23,13 +34,19 @@ const guideSteps = [
   { title: 'Keep the reference', body: 'Save the receipt or reference and use it to check the status or follow up with the provider.', icon: ClipboardCheck },
 ]
 
+const guideVisualSets = [
+  [merchantPhoto, bankingPhoto],
+  [paymentGuidePhoto, transferGuidePhoto],
+  [financeGuidePhoto, paymentGuidePhoto],
+]
+
 function JourneyCard({ title, copy, index, progress }: {
   title: string
   copy: string
   index: number
   progress: MotionValue<number>
 }) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = useReducedMotion() ?? false
   const relativePosition = (value: number) => ((index - value + 4.5) % 3) - 1.5
   const distance = useTransform(progress, (value) => Math.abs(relativePosition(value)))
   const activeAmount = useTransform(distance, (value) => Math.max(0, 1 - value))
@@ -39,18 +56,18 @@ function JourneyCard({ title, copy, index, progress }: {
   const opacity = useTransform(distance, (value) => {
     const sideVisibility = Math.max(0, Math.min(1, (1.5 - value) / 0.5))
     const active = Math.max(0, 1 - value)
-    return sideVisibility * (0.28 + active * 0.72)
+    return sideVisibility * (0.12 + active * 0.88)
   })
   const contentOpacity = useTransform(progress, (value) => Number(Math.round(value) === index))
   const borderColor = useTransform(progress, (value) =>
-    Math.round(value) % 3 === index ? '#f0aa2f' : '#75bfff66',
+    Math.round(value) % 3 === index ? '#bd8a12' : '#c6d4e4',
   )
   const zIndex = useTransform(distance, (value) => Math.round(10 - value))
 
   return (
     <m.li
       aria-label={`Journey milestone ${index + 1}: ${title}`}
-      className="journey-card-motion absolute left-1/2 top-1/2 h-[220px] w-[min(76vw,22rem)] -translate-x-1/2 -translate-y-1/2 sm:h-[250px] sm:w-[min(90vw,420px)]"
+      className="journey-card-motion absolute left-1/2 top-1/2 h-[380px] w-[min(76vw,18rem)] -translate-x-1/2 -translate-y-1/2 sm:h-[250px] sm:w-[min(90vw,420px)]"
       style={{
         x,
         y: reducedMotion ? 0 : y,
@@ -59,7 +76,12 @@ function JourneyCard({ title, copy, index, progress }: {
         zIndex,
       }}
     >
-      <m.div className="journey-atm-card h-full w-full overflow-hidden rounded-[1.4rem] border-2 border-[#75bfff66] p-3.5 text-left shadow-[0_24px_70px_#0009] sm:p-6" style={{ borderColor }}>
+      <m.div
+        className="journey-atm-card h-full w-full overflow-hidden rounded-[1.4rem] border-2 border-[#75bfff66] p-3.5 text-left shadow-[0_24px_70px_#0009] sm:p-6"
+        style={{ borderColor }}
+        transition={{ duration: reducedMotion ? 0 : 0.24, ease: 'easeOut' }}
+        whileHover={reducedMotion ? undefined : { y: -2, scale: 1.012 }}
+      >
         <m.div className="flex h-full flex-col" style={{ opacity: contentOpacity }}>
           <div className="flex items-start justify-between gap-3">
             <span aria-hidden="true" className="journey-card-chip"><span /></span>
@@ -85,18 +107,98 @@ function JourneyCard({ title, copy, index, progress }: {
 
 export function JourneySection() {
   const sectionRef = useRef<HTMLElement>(null)
+  const reducedMotion = useReducedMotion() ?? false
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end end'],
   })
   const journeyProgress = useTransform(scrollYProgress, (value) => Math.max(0, Math.min(2, value * 3 - 0.5)))
 
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || reducedMotion) return
+
+    gsap.registerPlugin(ScrollTrigger)
+    const context = gsap.context(() => {
+      const glows = section.querySelectorAll<HTMLElement>('[data-journey-glow]')
+      const hubs = section.querySelectorAll<SVGCircleElement>('[data-journey-hub]')
+      const ambient = gsap.timeline({ paused: true, repeat: -1, yoyo: true })
+      ambient
+        .to(glows[0], { x: 54, y: 36, scale: 1.18, duration: 7.5, ease: 'sine.inOut' }, 0)
+        .to(glows[1], { x: -46, y: -28, scale: 1.12, duration: 9, ease: 'sine.inOut' }, 0.6)
+        .to(glows[2], { x: 28, y: -42, scale: 1.2, duration: 8.2, ease: 'sine.inOut' }, 1.1)
+
+      const routeFlow = gsap.to(section.querySelectorAll('[data-journey-route-flow]'), {
+        strokeDashoffset: -120,
+        duration: 7.5,
+        ease: 'none',
+        repeat: -1,
+        paused: true,
+        stagger: 1.25,
+      })
+      const hubPulse = gsap.to(hubs, {
+        opacity: 0.78,
+        duration: 1.7,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        paused: true,
+        stagger: 0.55,
+      })
+      const playAmbient = () => { ambient.play(); routeFlow.play(); hubPulse.play() }
+      const pauseAmbient = () => { ambient.pause(); routeFlow.pause(); hubPulse.pause() }
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: playAmbient,
+        onEnterBack: playAmbient,
+        onLeave: pauseAmbient,
+        onLeaveBack: pauseAmbient,
+      })
+
+      const bounds = section.getBoundingClientRect()
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) playAmbient()
+    }, section)
+
+    return () => context.revert()
+  }, [reducedMotion])
+
   return (
-    <section className="ambient-indigo journey-story min-h-[300svh]" id="journey" ref={sectionRef}>
-      <div className="sticky top-0 flex h-svh items-center overflow-hidden">
-        <div className={`${container} journey-sticky-content w-full py-2 sm:py-8`}>
+    <section className={`ambient-indigo journey-story min-h-[300svh] ${reducedMotion ? 'journey-story--reduced' : ''}`} id="journey" ref={sectionRef}>
+      <div className="journey-stage-viewport sticky top-0 flex h-svh items-center overflow-hidden">
+        <div aria-hidden="true" className="journey-ambient">
+          <span className="journey-ambient__glow journey-ambient__glow--blue" data-journey-glow />
+          <span className="journey-ambient__glow journey-ambient__glow--gold" data-journey-glow />
+          <span className="journey-ambient__glow journey-ambient__glow--sky" data-journey-glow />
+          <span className="journey-ambient__orbit journey-ambient__orbit--outer" />
+          <span className="journey-ambient__orbit journey-ambient__orbit--inner" />
+          <svg aria-hidden="true" className="journey-ambient__network" preserveAspectRatio="none" viewBox="0 0 1200 600">
+            <defs>
+              <linearGradient id="journey-network-gradient" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="#2478bd" stopOpacity="0.15" />
+                <stop offset="48%" stopColor="#bd8a12" stopOpacity="0.56" />
+                <stop offset="100%" stopColor="#2478bd" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
+            <path className="journey-ambient__route-base" d="M0 188 C120 125 235 126 330 164" />
+            <path className="journey-ambient__route-flow" data-journey-route-flow d="M0 188 C120 125 235 126 330 164" />
+            <path className="journey-ambient__route-base" d="M870 164 C970 204 1080 268 1200 188" />
+            <path className="journey-ambient__route-flow" data-journey-route-flow d="M870 164 C970 204 1080 268 1200 188" />
+            <path className="journey-ambient__route-base" d="M0 414 C130 462 240 460 330 425" />
+            <path className="journey-ambient__route-flow" data-journey-route-flow d="M0 414 C130 462 240 460 330 425" />
+            <path className="journey-ambient__route-base" d="M870 425 C990 380 1100 354 1200 414" />
+            <path className="journey-ambient__route-flow" data-journey-route-flow d="M870 425 C990 380 1100 354 1200 414" />
+            <circle className="journey-ambient__hub" cx="90" cy="166" data-journey-hub r="7" />
+            <circle className="journey-ambient__hub" cx="1110" cy="201" data-journey-hub r="7" />
+            <circle className="journey-ambient__hub" cx="98" cy="418" data-journey-hub r="7" />
+            <circle className="journey-ambient__hub" cx="1102" cy="405" data-journey-hub r="7" />
+          </svg>
+        </div>
+        <div className={`${container} journey-sticky-content relative z-10 w-full py-2 sm:py-8`}>
           <Reveal className="journey-section-heading mb-2 sm:mb-8"><SectionHeading title="Our journey toward" accent="local access" description="Neighborhood merchants and digital tools help make essential financial services easier to reach." /></Reveal>
-          <ol aria-label="Our journey milestones" className="journey-card-stage relative mx-auto h-[250px] max-w-[1080px] list-none sm:h-[300px]">
+          <ol aria-label="Our journey milestones" className="journey-card-stage relative mx-auto h-[410px] max-w-[1080px] list-none sm:h-[300px]">
             {milestones.map(([title, copy], index) => (
               <JourneyCard copy={copy} index={index} key={title} progress={journeyProgress} title={title} />
             ))}
@@ -107,112 +209,152 @@ export function JourneySection() {
   )
 }
 
-export function AppSection() {
-  const reducedMotion = useReducedMotion()
-
-  return (
-    <section className={`${container} ${sectionSpace}`} id="app">
-      <Reveal className="mb-8"><SectionHeading title="Explore a simpler" accent="digital experience" description="See how a single digital experience can organize bill payments, transfers, and other essentials for individuals and businesses." /></Reveal>
-      <m.figure
-        className="lit-panel relative mx-auto grid max-w-[1090px] overflow-hidden rounded-[1.3rem] border border-[#f0aa2f70] md:grid-cols-[0.8fr_1.2fr]"
-        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-        transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-        viewport={{ once: true, amount: 0.3 }}
-        whileHover={reducedMotion ? undefined : { y: -4, borderColor: '#f0aa2f' }}
-        whileInView={{ opacity: 1, y: 0 }}
-      >
-        <div className="self-center p-6 sm:p-9">
-          <p className="text-sm font-medium text-mythri-link">Illustrative app concept</p>
-          <h3 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">Everyday finance in one place</h3>
-          <p className="mt-3 mb-6 text-sm leading-6 text-mythri-gray">Browse services by need and keep payment details and references together.</p>
-          <ActionLink href="#guide">See how it works</ActionLink>
-        </div>
-        <img alt="Abstract banking interface with layered mobile screens" className="aspect-[16/10] h-full max-h-[400px] w-full object-cover" loading="lazy" src={appImage} />
-      </m.figure>
-    </section>
-  )
-}
-
 export function GuideSection() {
-  const viewport = useRef<HTMLDivElement>(null)
-  const [centeredCard, setCenteredCard] = useState<number>()
   const reducedMotion = useReducedMotion()
-
-  useEffect(() => {
-    const frame = viewport.current
-    if (!frame || reducedMotion) return
-
-    const cards = Array.from(frame.querySelectorAll('li'))
-    let timer: number | undefined
-    let lastCentered: number | undefined
-
-    function updateCenter() {
-      if (!frame) return
-      const bounds = frame.getBoundingClientRect()
-      const center = bounds.left + bounds.width / 2
-      let closest = 0
-      let shortestDistance = Infinity
-
-      cards.forEach((card, index) => {
-        const cardBounds = card.getBoundingClientRect()
-        const distance = Math.abs(cardBounds.left + cardBounds.width / 2 - center)
-        if (distance < shortestDistance) {
-          closest = index
-          shortestDistance = distance
-        }
-      })
-
-      if (closest !== lastCentered) {
-        lastCentered = closest
-        setCenteredCard(closest)
-      }
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      window.clearInterval(timer)
-      if (entry.isIntersecting) {
-        updateCenter()
-        timer = window.setInterval(updateCenter, 50)
-      }
-    })
-    observer.observe(frame)
-
-    return () => {
-      observer.disconnect()
-      window.clearInterval(timer)
-    }
-  }, [reducedMotion])
+  const [activeStep, setActiveStep] = useState(0)
 
   return (
-    <section className={`${container} ${sectionSpace}`} id="guide">
-      <Reveal className="mb-10"><SectionHeading title="How to use" accent="digital services" /></Reveal>
-      <div className="overflow-hidden" ref={viewport}>
-        <div className="flex w-max motion-safe:animate-[guide-card-loop_30s_linear_infinite] md:w-[200%] motion-reduce:w-full">
-          {[false, true].map((duplicate) => (
-            <ol
-              aria-hidden={duplicate || undefined}
-              className={`grid shrink-0 grid-cols-[repeat(3,min(68vw,17rem))] gap-4 pr-4 md:w-1/2 md:grid-cols-3 motion-reduce:w-full motion-reduce:grid-cols-1 motion-reduce:pr-0 motion-reduce:md:grid-cols-3 ${duplicate ? 'motion-reduce:hidden' : ''}`}
-              key={String(duplicate)}
-            >
-              {guideSteps.map(({ title, body, icon: Icon }, index) => (
-                <li className={`${surfaceCard} p-4 transition-colors duration-300 motion-reduce:transition-none sm:p-5 md:p-7 ${!reducedMotion && centeredCard === index + (duplicate ? guideSteps.length : 0) ? 'border-mythri-blue!' : 'border-mythri-gold/60!'}`} key={title}>
-                  <span className="mb-4 grid size-10 place-items-center rounded-full bg-mythri-blue/45 text-mythri-link sm:size-11 md:size-12"><Icon aria-hidden="true" className="size-5" /></span>
-                  <h3 className="text-lg font-medium tracking-tight sm:text-xl">{title}</h3>
-                  <p className="mt-2 text-sm leading-5 text-mythri-gray sm:mt-3 sm:leading-6">{body}</p>
-                </li>
-              ))}
-            </ol>
-          ))}
+    <section className="guide-section" id="guide">
+      <div className={`${container} ${sectionSpace}`}>
+        <div className="guide-section__layout">
+          <m.div
+            className="guide-section__heading"
+            initial={reducedMotion ? false : { opacity: 0, x: 24 }}
+            transition={{ duration: reducedMotion ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+          >
+            <SectionHeading title="How to use" accent="digital services" />
+          </m.div>
+
+          <ol aria-label="Steps for using digital services" className="guide-section__steps">
+            {guideSteps.map(({ title, body, icon: Icon }, index) => (
+              <m.li
+                className="guide-section__step"
+                initial={reducedMotion ? false : { opacity: 0, x: -24 }}
+                key={title}
+                transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+              >
+                <button
+                  aria-controls={`guide-step-copy-${index}`}
+                  aria-expanded={activeStep === index}
+                  className={`guide-section__step-trigger${activeStep === index ? ' is-active' : ''}`}
+                  onClick={() => setActiveStep(index)}
+                  type="button"
+                >
+                  <span className="guide-section__step-number">0{index + 1}</span>
+                  <span className="guide-section__step-icon"><Icon aria-hidden="true" /></span>
+                  <span className="guide-section__step-title">{title}</span>
+                  <span aria-hidden="true" className="guide-section__step-arrow"><ArrowRight /></span>
+                </button>
+                <m.div
+                  animate={{ height: activeStep === index ? 'auto' : 0, opacity: activeStep === index ? 1 : 0 }}
+                  className="guide-section__step-copy-wrap"
+                  id={`guide-step-copy-${index}`}
+                  initial={false}
+                  transition={{ duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <p className="guide-section__step-copy">{body}</p>
+                </m.div>
+              </m.li>
+            ))}
+          </ol>
+
+          <div className="guide-section__visuals">
+            {guideVisualSets[activeStep].map((image, index) => (
+              <div className="guide-section__visual-slot" key={`guide-visual-slot-${index}`}>
+                <AnimatePresence initial={false} mode="wait">
+                  <m.div
+                    animate={{ opacity: 1, y: 0 }}
+                    className="guide-section__visual-swap"
+                    exit={reducedMotion ? undefined : { opacity: 0, y: -18 }}
+                    initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+                    key={`${activeStep}-${index}`}
+                    transition={{ duration: reducedMotion ? 0 : 0.42, delay: reducedMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <GuideImageCard
+                      image={image}
+                      index={index}
+                      reducedMotion={Boolean(reducedMotion)}
+                      title={guideSteps[(activeStep + index) % guideSteps.length].title}
+                    />
+                  </m.div>
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
+function GuideImageCard({ image, index, reducedMotion, title }: {
+  image: string
+  index: number
+  reducedMotion: boolean
+  title: string
+}) {
+  const rawRotateX = useMotionValue(0)
+  const rawRotateY = useMotionValue(0)
+  const rawScale = useMotionValue(1)
+  const rotateX = useSpring(rawRotateX, { stiffness: 190, damping: 24, mass: 0.45 })
+  const rotateY = useSpring(rawRotateY, { stiffness: 190, damping: 24, mass: 0.45 })
+  const scale = useSpring(rawScale, { stiffness: 190, damping: 24, mass: 0.45 })
+
+  function tiltImage(event: ReactPointerEvent<HTMLElement>) {
+    if (reducedMotion || event.pointerType !== 'mouse') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    rawRotateX.set(-y * 5)
+    rawRotateY.set(x * 6)
+    rawScale.set(1.025)
+  }
+
+  function resetImage() {
+    rawRotateX.set(0)
+    rawRotateY.set(0)
+    rawScale.set(1)
+  }
+
+  return (
+    <m.div
+      className="guide-section__visual-reveal"
+      initial={reducedMotion ? false : { opacity: 0, x: 28 }}
+      transition={{ duration: reducedMotion ? 0 : 0.58, delay: reducedMotion ? 0 : index * 0.13, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.2 }}
+      whileInView={{ opacity: 1, x: 0 }}
+    >
+      <m.article
+        className="guide-section__visual-card"
+        onPointerLeave={resetImage}
+        onPointerMove={tiltImage}
+        style={{ rotateX, rotateY, scale, transformPerspective: 900 }}
+      >
+        <img alt="" className="guide-section__visual-image" loading="lazy" src={image} />
+        <span aria-hidden="true" className="guide-section__visual-shade" />
+        <span className="guide-section__visual-caption">{title}</span>
+        <span aria-hidden="true" className="guide-section__visual-arrow"><ArrowRight /></span>
+      </m.article>
+    </m.div>
+  )
+}
+
 export function ReachSection() {
+  const reducedMotion = useReducedMotion()
+
   return (
     <section className={`${container} py-13 sm:py-19`} id="metrics">
-      <div className="relative isolate flex items-center overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#101624]">
+      <m.div
+        className="relative isolate flex items-center overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_20px_52px_-38px_#17324d60]"
+        initial={reducedMotion ? false : { opacity: 0, y: 22, scale: 0.985 }}
+        transition={{ duration: reducedMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      >
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-20 w-[76%] overflow-hidden md:w-[64%]">
           <img alt="" className="absolute inset-0 size-full scale-125 object-cover object-right opacity-60 blur-2xl" loading="lazy" src={reachWideImage} />
           <picture>
@@ -220,129 +362,140 @@ export function ReachSection() {
             <img alt="" className="absolute inset-y-0 right-0 h-full w-auto max-w-full object-contain object-right [mask-image:linear-gradient(to_right,transparent,#000_18%)]" loading="lazy" src={reachImage} />
           </picture>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#101624_24%,#101624f2_40%,#101624a6_64%,#1016241a_100%)] md:bg-[linear-gradient(90deg,#101624_36%,#101624e8_43%,#10162470_57%,#10162400_79%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#f8fafcf5_24%,#f8fafce8_44%,#f8fafc90_68%,#f8fafc12_100%)] md:bg-[linear-gradient(90deg,#f8fafcf5_34%,#f8fafce8_45%,#f8fafc70_63%,#f8fafc00_82%)]" />
         <div className="w-[76%] py-7 pl-5 sm:w-[66%] sm:py-10 sm:pl-9 md:w-[52%] lg:pl-13">
           <SectionHeading title="Reach and" accent="impact" align="left" description="Merchant reach, transaction figures, and reporting periods are pending verification." />
         </div>
-      </div>
+      </m.div>
     </section>
   )
 }
 
-function AssistedBankingVisual() {
-  return (
-    <div aria-hidden="true" className="group/art relative isolate h-56 overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#090f1e] sm:h-68">
-      <img alt="" className="absolute inset-0 size-full object-cover object-[50%_56%] opacity-90 transition-transform duration-700 motion-safe:group-hover/art:scale-105 motion-reduce:transition-none" loading="lazy" src={merchantImage} />
-      <div className="absolute inset-0 bg-linear-to-t from-[#080d19] via-transparent to-black/25" />
-      <div className="absolute top-4 left-4 grid size-10 place-items-center rounded-xl border border-mythri-link/30 bg-[#0a1326]/90 text-mythri-link sm:top-5 sm:left-5">
-        <Store className="size-5" />
-      </div>
-      <div className="absolute right-4 bottom-4 flex items-center gap-3 sm:right-6 sm:bottom-5">
-        <div className="relative grid size-9 place-items-center text-mythri-link">
-          <m.span
-            className="absolute inset-0 rounded-full border border-mythri-link/55"
-            variants={{ hidden: { opacity: 0, scale: 0.65 }, visible: { opacity: [0, 0.85, 0], scale: [0.65, 1, 1.65], transition: { duration: 1.05, delay: 0.45, repeat: 1 } } }}
-          />
-          <Wifi className="size-5 rotate-90" />
-        </div>
-        <m.div variants={{ hidden: { x: 25, y: 9, opacity: 0 }, visible: { x: 0, y: 0, opacity: 1, transition: { duration: 0.75, delay: 0.2, ease: 'easeOut' } } }}>
-          <div className="flex h-15 w-24 -rotate-6 flex-col justify-between rounded-xl border border-mythri-link/45 bg-linear-to-br from-[#203f66] to-[#111a2e] p-2.5 text-mythri-link shadow-[0_8px_24px_#0009] transition-transform duration-500 motion-safe:group-hover/art:-translate-x-2 motion-safe:group-hover/art:-translate-y-1 motion-safe:group-hover/art:rotate-0 motion-reduce:transition-none sm:h-17 sm:w-28">
-            <CreditCard className="size-4" />
-            <span className="h-1 w-9 rounded-full bg-mythri-link/40" />
-          </div>
-        </m.div>
-      </div>
-    </div>
-  )
-}
-
-function DigitalTransactionsVisual() {
-  return (
-    <div aria-hidden="true" className="group/art relative isolate grid h-56 items-center overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#090f1e] px-3 sm:h-68 sm:px-6">
-      <img alt="" className="absolute inset-0 -z-20 size-full object-cover opacity-35" loading="lazy" src={transferImage} />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#13274666,transparent_64%),linear-gradient(0deg,#080d19,transparent)]" />
-      <div className="mx-auto flex w-full max-w-96 items-center justify-center">
-        <div className="grid w-[34%] shrink-0 gap-3 rounded-xl border border-mythri-link/35 bg-[#101b30] p-2.5 shadow-[0_10px_30px_#0008] transition-transform duration-500 motion-safe:group-hover/art:-translate-y-1.5 motion-reduce:transition-none sm:p-3.5">
-          <WalletCards className="size-5 text-mythri-link sm:size-6" />
-          <div className="grid gap-1.5"><span className="h-1 w-3/4 rounded-full bg-mythri-link/45" /><span className="h-1 w-1/2 rounded-full bg-white/15" /></div>
-        </div>
-        <div className="relative h-px min-w-9 flex-1 bg-linear-to-r from-mythri-link/60 to-mythri-gold/60">
-          <ArrowRight className="absolute left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#12223d] text-mythri-link" />
-          <m.span
-            className="absolute top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-mythri-gold shadow-[0_0_14px_#f0aa2f] motion-reduce:hidden"
-            variants={{ hidden: { left: '0%', opacity: 0 }, visible: { left: ['0%', '100%'], opacity: [0, 1, 1, 0], transition: { duration: 1.2, delay: 0.4, ease: 'easeInOut' } } }}
-          />
-        </div>
-        <div className="relative grid w-[34%] shrink-0 gap-3 rounded-xl border border-mythri-gold/35 bg-[#151d2b] p-2.5 shadow-[0_10px_30px_#0008] transition-transform duration-500 motion-safe:group-hover/art:translate-y-1.5 motion-reduce:transition-none sm:p-3.5">
-          <Landmark className="size-5 text-mythri-gold sm:size-6" />
-          <div className="grid gap-1.5"><span className="h-1 w-2/3 rounded-full bg-mythri-gold/45" /><span className="h-1 w-1/2 rounded-full bg-white/15" /></div>
-          <m.span
-            className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full border border-mythri-gold/60 bg-[#232016] text-mythri-gold transition-shadow group-hover/art:shadow-[0_0_16px_#f0aa2f50]"
-            variants={{ hidden: { opacity: 0, scale: 0.7 }, visible: { opacity: 1, scale: [0.7, 1.1, 1], transition: { duration: 0.3, delay: 1.45 } } }}
-          >
-            <Check className="size-3.5" />
-          </m.span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const bankingCards = [
+const bankingVideos = [
   {
-    title: 'Assisted banking',
-    description: 'Explore how a local service point can help with a banking or payment task.',
-    Visual: AssistedBankingVisual,
+    id: 'JnODd-RNlO0',
+    title: 'Digital banking, made simple',
+    description: 'See how mobile banking brings balances, transfers, bills, and everyday services together.',
+    thumbnail: digitalBankingThumbnail,
   },
   {
-    title: 'Digital transactions',
-    description: 'Get familiar with payments, transfers, and checking transaction references.',
-    Visual: DigitalTransactionsVisual,
+    id: '-CBI55n6YVM',
+    title: 'ATM and card services',
+    description: 'Follow the steps for activating a new ATM card through OnlineSBI.',
+    thumbnail: atmCardThumbnail,
+  },
+  {
+    id: 'sZYCPJo-L6A',
+    title: 'Secure online transactions',
+    description: 'RBI guidance for safer digital banking and payment habits.',
+    thumbnail: secureTransactionsThumbnail,
+  },
+  {
+    id: 'NpM0QovHKRI',
+    title: 'Everyday digital payments',
+    description: 'Explore how UPI supports everyday payments, bills, and merchant transactions.',
+    thumbnail: digitalPaymentsThumbnail,
+  },
+  {
+    id: 'iiwC2NBtr0E',
+    title: 'Modern banking on mobile',
+    description: 'A guided look at mobile banking and digital wallet services.',
+    thumbnail: modernBankingThumbnail,
   },
 ]
 
-export function AboutSection() {
-  const reducedMotion = useReducedMotion()
-  const [selectedCard, setSelectedCard] = useState<string>()
+function VideoBlogCard({
+  video,
+  index,
+  reducedMotion,
+  playingVideo,
+  setPlayingVideo,
+  isDuplicate = false,
+}: {
+  video: (typeof bankingVideos)[number]
+  index: number
+  reducedMotion: boolean
+  playingVideo: string | null
+  setPlayingVideo: (id: string | null) => void
+  isDuplicate?: boolean
+}) {
+  const isPlaying = !isDuplicate && playingVideo === video.id
 
   return (
-    <section id="about">
+    <m.article
+      className="banking-video-showcase__card"
+      initial={reducedMotion ? false : { opacity: 0, y: 42, scale: 0.97 }}
+      transition={{ duration: reducedMotion ? 0 : 0.62, delay: reducedMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.22 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    >
+      {isPlaying ? (
+        <div className="banking-video-showcase__player">
+          <iframe
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`}
+            title={video.title}
+          />
+          <button
+            aria-label={`Close ${video.title} video`}
+            className="banking-video-showcase__close"
+            onClick={() => setPlayingVideo(null)}
+            type="button"
+          >
+            <X aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <button
+          aria-label={`Play video: ${video.title}`}
+          className="banking-video-showcase__thumbnail"
+          onClick={() => setPlayingVideo(video.id)}
+          tabIndex={isDuplicate ? -1 : undefined}
+          type="button"
+        >
+          <img alt="" className="banking-video-showcase__youtube-thumbnail" loading="lazy" src={video.thumbnail} />
+          <span aria-hidden="true" className="banking-video-showcase__shade" />
+          <span aria-hidden="true" className="banking-video-showcase__play"><Play fill="currentColor" /></span>
+          <span className="banking-video-showcase__copy">
+            <strong>{video.title}</strong>
+            <span>{video.description}</span>
+          </span>
+        </button>
+      )}
+    </m.article>
+  )
+}
+
+export function AboutSection() {
+  const reducedMotion = useReducedMotion()
+  const [playingVideo, setPlayingVideo] = useState<string | null>(null)
+
+  return (
+    <section className={`banking-everyday banking-video-showcase${playingVideo ? ' is-video-playing' : ''}`} id="about">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-9 sm:mb-12"><SectionHeading title="Banking that fits into" accent="everyday life" description="Digital banking makes it possible to check an account, send money, or pay a bill through a digital channel or with help at a local service point." /></Reveal>
-        <div className="mx-auto grid max-w-[1080px] gap-5 md:grid-cols-2 md:gap-7">
-          {bankingCards.map(({ title, description, Visual }, index) => (
-            <m.div
-              className="min-w-0"
-              initial={reducedMotion ? false : 'hidden'}
-              key={title}
-              variants={{
-                hidden: { opacity: 0.35, y: 22 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.58, delay: index * 0.12, ease: 'easeOut', delayChildren: index * 0.12 } },
-              }}
-              viewport={{ once: true, amount: 0.25 }}
-              whileInView={reducedMotion ? undefined : 'visible'}
-            >
-              <article
-                aria-pressed={selectedCard === title}
-                className={`h-full cursor-pointer rounded-[1.65rem] border bg-linear-to-br from-[#151e30] via-[#101624] to-[#0b0e16] p-3 shadow-[0_16px_40px_-24px_#000] transition-[border-color,box-shadow,translate] duration-300 hover:border-mythri-gold hover:shadow-[0_24px_48px_-24px_#005eb975] motion-safe:hover:-translate-y-1 motion-reduce:transition-none sm:p-4 ${selectedCard === title ? 'border-mythri-gold/60' : 'border-white/10'}`}
-                onClick={() => setSelectedCard(title)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    setSelectedCard(title)
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-              >
-                <Visual />
-                <div className="px-3 pt-5 pb-4 sm:px-5 sm:pt-6 sm:pb-5">
-                  <h3 className="text-2xl leading-tight font-medium tracking-tight sm:text-[1.7rem]">{title}</h3>
-                  <p className="mt-2 max-w-[43ch] text-sm leading-6 text-mythri-gray sm:text-base sm:leading-7">{description}</p>
-                </div>
-              </article>
-            </m.div>
-          ))}
+        <Reveal className="mb-9 sm:mb-12">
+          <SectionHeading title="Banking that fits into" accent="everyday life" description="Digital banking makes it possible to check an account, send money, or pay a bill through a digital channel or with help at a local service point." />
+        </Reveal>
+        <div aria-label="Banking and digital finance video blogs" className="banking-video-showcase__viewport">
+          <div className={`banking-video-showcase__track${reducedMotion ? ' is-static' : ''}`}>
+            {[false, true].map((isDuplicate) => (
+              <div aria-hidden={isDuplicate || undefined} className="banking-video-showcase__group" key={String(isDuplicate)}>
+                {bankingVideos.map((video, index) => (
+                  <VideoBlogCard
+                    index={index}
+                    isDuplicate={isDuplicate}
+                    key={`${video.id}-${isDuplicate ? 'clone' : 'original'}`}
+                    playingVideo={playingVideo}
+                    reducedMotion={Boolean(reducedMotion)}
+                    setPlayingVideo={setPlayingVideo}
+                    video={video}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

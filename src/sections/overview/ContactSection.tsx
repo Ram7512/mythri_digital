@@ -4,7 +4,7 @@ import { Download } from 'lucide-react'
 import { OrbitRings, Reveal, SectionHeading } from '../../components/SectionLayout'
 import { container, primaryButton, sectionSpace, surfaceCard, textLink } from '../../components/sectionStyles'
 
-const fieldClass = 'mt-2 block w-full rounded-xl border border-white/20 bg-black/60 px-4 py-3 text-sm'
+const fieldClass = 'mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-500'
 
 export default function ContactSection() {
   const [downloaded, setDownloaded] = useState(false)
