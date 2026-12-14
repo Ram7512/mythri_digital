@@ -68,7 +68,7 @@ function ScrollRevealText({
   text,
   reducedMotion,
   direction = 'up',
-  delay = 0,
+  delay = 0.08,
 }: {
   text: string
   reducedMotion: boolean
@@ -79,7 +79,7 @@ function ScrollRevealText({
 
   const containerVariants: Variants = {
     hidden: {},
-    visible: { transition: { delayChildren: delay, staggerChildren: 0.035 } },
+    visible: { transition: { delayChildren: delay, staggerChildren: 0.04 } },
   }
   const wordVariants: Variants = {
     hidden: { backgroundSize: '0% 100%' },
@@ -87,7 +87,7 @@ function ScrollRevealText({
       backgroundSize: ['0% 100%', '100% 100%', '0% 100%'],
       transition: {
         backgroundSize: { duration: 0.48, ease: 'easeOut' },
-        staggerChildren: 0.01,
+        staggerChildren: 0.012,
       },
     },
   }
@@ -142,7 +142,7 @@ function ServicesIntroText({ reducedMotion }: { reducedMotion: boolean }) {
       </h2>
       <p className="mx-auto mt-4 max-w-[53ch] text-pretty text-base leading-7 text-mythri-gray">
         <ScrollRevealText
-          delay={0.12}
+          delay={0.28}
           direction="down"
           reducedMotion={reducedMotion}
           text="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses."
@@ -370,7 +370,7 @@ export default function ServicesSection() {
                                 <ScrollRevealText reducedMotion={Boolean(reducedMotion)} text={title} />
                               </h3>
                               <p className="service-showcase__summary">
-                                <ScrollRevealText delay={0.12} direction="down" reducedMotion={Boolean(reducedMotion)} text={summary} />
+                                <ScrollRevealText delay={0.25} direction="down" reducedMotion={Boolean(reducedMotion)} text={summary} />
                               </p>
                               <button
                                 aria-expanded={false}
