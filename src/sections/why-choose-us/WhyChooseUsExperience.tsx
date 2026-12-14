@@ -3,7 +3,7 @@ import { m, useInView, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { container, sectionSpace } from '../../components/sectionStyles'
+import { container } from '../../components/sectionStyles'
 import bankingImage from '../../assets/assisted-digital-banking.jpg'
 import { whyChooseUsContent as content } from '../../data/whyChooseUs'
 import '../../css/WhyChooseUsExperience.css'
@@ -42,10 +42,12 @@ function measuredLines(element: HTMLElement, text: string) {
   return lines
 }
 
-function LineReveal({ text, className = '', reducedMotion = false }: {
+function LineReveal({ text, className = '', reducedMotion = false, delay = 0, accentWord }: {
   text: string
   className?: string
   reducedMotion?: boolean
+  delay?: number
+  accentWord?: string
 }) {
   const measureRef = useRef<HTMLSpanElement | null>(null)
   const [lines, setLines] = useState<string[] | null>(null)
@@ -89,9 +91,13 @@ function LineReveal({ text, className = '', reducedMotion = false }: {
               animate={reducedMotion ? { opacity: 1, y: 0 } : inView ? { opacity: 1, y: 0 } : { opacity: 0, y: '105%' }}
               className="why-line-reveal__line"
               initial={reducedMotion ? false : { opacity: 0, y: '105%' }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.58, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 0.58, delay: delay + index * 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
-              {line}
+              {accentWord ? line.split(accentWord).map((part, partIndex, parts) => (
+                <span key={`${part}-${partIndex}`}>
+                  {part}{partIndex < parts.length - 1 && <span className="why-line-reveal__gold-word">{accentWord}</span>}
+                </span>
+              )) : line}
             </m.span>
           </span>
         ))}
@@ -156,18 +162,18 @@ export default function WhyChooseUsExperience() {
       id="why-choose-us"
       ref={root}
     >
-      <div className={`${container} ${sectionSpace}`}>
+      <div className={`${container} pt-8 pb-2 sm:pt-12 sm:pb-4 lg:pt-14 lg:pb-6`}>
         <header className="why-choose-us__header">
           <div className="why-choose-us__heading-block">
             <span className="why-choose-us__overline"><i /> LOCAL FINANCIAL ACCESS</span>
-            <h2><LineReveal reducedMotion={reducedMotion} text="Why Choose Us" /></h2>
+            <h2><LineReveal accentWord="Choose" delay={0.16} reducedMotion={reducedMotion} text="Why Choose Us" /></h2>
           </div>
-          <p><LineReveal reducedMotion={reducedMotion} text={content.intro} /></p>
+          <p><LineReveal delay={0.38} reducedMotion={reducedMotion} text={content.intro} /></p>
         </header>
 
         <div className="why-choose-us__problems-heading">
           <span>01 <i /></span>
-          <h3><LineReveal reducedMotion={reducedMotion} text={content.problemsHeading} /></h3>
+          <h3><LineReveal accentWord="Problems" delay={0.2} reducedMotion={reducedMotion} text={content.problemsHeading} /></h3>
         </div>
 
         <div className="why-choose-us__stack">
@@ -213,8 +219,8 @@ export default function WhyChooseUsExperience() {
 
               <div className={`why-problem-card__content${index % 2 === 1 ? ' why-problem-card__content--alternate' : ''}`}>
                 <span className="why-problem-card__eyebrow">A CHALLENGE WE ADDRESS</span>
-                <h3 className="why-problem-card__title"><LineReveal reducedMotion={reducedMotion} text={problem.title} /></h3>
-                <p className="why-problem-card__description"><LineReveal reducedMotion={reducedMotion} text={problem.description} /></p>
+                <h3 className="why-problem-card__title"><LineReveal delay={0.16} reducedMotion={reducedMotion} text={problem.title} /></h3>
+                <p className="why-problem-card__description"><LineReveal delay={0.34} reducedMotion={reducedMotion} text={problem.description} /></p>
                 <span aria-hidden="true" className="why-problem-card__rule" />
               </div>
             </m.article>
@@ -224,18 +230,26 @@ export default function WhyChooseUsExperience() {
         <div className="why-choose-us__solutions">
           <div className="why-solutions__content">
             <span className="why-choose-us__overline"><i /> LOCAL-FIRST SUPPORT</span>
-            <h3>How We Solve It</h3>
-            <p className="why-solutions__intro">{content.solutionsIntro}</p>
+            <h3><LineReveal delay={0.2} reducedMotion={reducedMotion} text="How We Solve It" /></h3>
+            <p className="why-solutions__intro"><LineReveal delay={0.36} reducedMotion={reducedMotion} text={content.solutionsIntro} /></p>
             <div className="why-solutions__list">
               {content.solutions.map(({ id, title, description, icon: Icon }, index) => (
-                <details className="why-solutions__item" key={id} open={index === 0}>
+                <m.details
+                  className="why-solutions__item"
+                  key={id}
+                  open={index === 0}
+                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={reducedMotion ? { duration: 0 } : { duration: 0.55, delay: 0.12 + index * 0.14, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <summary>
                     <Icon aria-hidden="true" />
-                    <span>{title}</span>
+                    <span><LineReveal delay={0.12 + index * 0.1} reducedMotion={reducedMotion} text={title} /></span>
                     <ChevronDown aria-hidden="true" className="why-solutions__chevron" />
                   </summary>
-                  <p>{description}</p>
-                </details>
+                  <p><LineReveal delay={0.24 + index * 0.1} reducedMotion={reducedMotion} text={description} /></p>
+                </m.details>
               ))}
             </div>
           </div>

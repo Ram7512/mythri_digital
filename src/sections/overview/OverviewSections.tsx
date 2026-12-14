@@ -17,8 +17,8 @@ import transferGuidePhoto from '../../assets/visual-domestic-transfer.jpg'
 import financeGuidePhoto from '../../assets/visual-finance-guide.jpg'
 import reachImage from '../../assets/reach-banking-banner.jpg'
 import reachWideImage from '../../assets/reach-banking-wide.jpg'
-import { Reveal, SectionHeading } from '../../components/SectionLayout'
-import { container, sectionSpace } from '../../components/sectionStyles'
+import { SectionHeading } from '../../components/SectionLayout'
+import { container, headingClass, sectionSpace } from '../../components/sectionStyles'
 import '../../css/GuideSection.css'
 import '../../css/JourneySection.css'
 
@@ -39,6 +39,41 @@ const guideVisualSets = [
   [paymentGuidePhoto, transferGuidePhoto],
   [financeGuidePhoto, paymentGuidePhoto],
 ]
+
+function ScrollSectionIntro({ title, accent, description, className = '' }: {
+  title: string
+  accent: string
+  description: string
+  className?: string
+}) {
+  const reducedMotion = useReducedMotion() ?? false
+  const reveal = (delay: number) => ({
+    initial: reducedMotion ? false : { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.18 },
+    transition: {
+      duration: reducedMotion ? 0 : 0.58,
+      delay: reducedMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  })
+
+  return (
+    <div className={`mx-auto max-w-[760px] text-center ${className}`}>
+      <h2 className={headingClass}>
+        <m.span className="inline-block" {...reveal(0.08)}>{title}</m.span>
+        {' '}
+        <m.span className="gradient-title block" {...reveal(0.2)}>{accent}</m.span>
+      </h2>
+      <m.p
+        className="mx-auto mt-4 max-w-[53ch] text-pretty text-base leading-7 text-mythri-gray"
+        {...reveal(0.38)}
+      >
+        {description}
+      </m.p>
+    </div>
+  )
+}
 
 function JourneyCard({ title, copy, index, progress }: {
   title: string
@@ -197,7 +232,7 @@ export function JourneySection() {
           </svg>
         </div>
         <div className={`${container} journey-sticky-content relative z-10 w-full py-2 sm:py-8`}>
-          <Reveal className="journey-section-heading mb-2 sm:mb-8"><SectionHeading title="Our journey toward" accent="local access" description="Neighborhood merchants and digital tools help make essential financial services easier to reach." /></Reveal>
+          <ScrollSectionIntro className="journey-section-heading mb-2 sm:mb-8" title="Our journey toward" accent="local access" description="Neighborhood merchants and digital tools help make essential financial services easier to reach." />
           <ol aria-label="Our journey milestones" className="journey-card-stage relative mx-auto h-[410px] max-w-[1080px] list-none sm:h-[300px]">
             {milestones.map(([title, copy], index) => (
               <JourneyCard copy={copy} index={index} key={title} progress={journeyProgress} title={title} />
@@ -475,9 +510,7 @@ export function AboutSection() {
   return (
     <section className={`banking-everyday banking-video-showcase${playingVideo ? ' is-video-playing' : ''}`} id="about">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-9 sm:mb-12">
-          <SectionHeading title="Banking that fits into" accent="everyday life" description="Digital banking makes it possible to check an account, send money, or pay a bill through a digital channel or with help at a local service point." />
-        </Reveal>
+        <ScrollSectionIntro className="mb-9 sm:mb-12" title="Banking that fits into" accent="everyday life" description="Digital banking makes it possible to check an account, send money, or pay a bill through a digital channel or with help at a local service point." />
         <div aria-label="Banking and digital finance video blogs" className="banking-video-showcase__viewport">
           <div className={`banking-video-showcase__track${reducedMotion ? ' is-static' : ''}`}>
             {[false, true].map((isDuplicate) => (

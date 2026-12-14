@@ -1,6 +1,5 @@
 import street from '../assets/local-finance-street.jpg'
 import bills from '../assets/assisted-digital-banking.jpg'
-import finance from '../assets/service-cards/family-finance.jpg'
 import merchant from '../assets/merchant-assisted-payments.jpg'
 import {
   Building2,
@@ -12,7 +11,7 @@ import type { WhyChooseUsContent } from '../types/whyChooseUs'
 
 export const whyChooseUsContent = {
   intro:
-    'Finkeda is solving the everyday financial problems that rural India faces with simple, local-first rural financial services.',
+    'Mythri DigiTech is bringing simple, local-first financial services closer to rural communities across India.',
   problemsHeading: 'What Problems Do We Solve',
   problems: [
     {
@@ -39,9 +38,8 @@ export const whyChooseUsContent = {
       title: 'No Access to Investment Options',
       description:
         'There are limited wealth-building products available in small towns and rural regions.',
-      imageSrc:
-        finance,
-      imageAlt: 'Illustrative business finance accessories',
+      imageSrc: street,
+      imageAlt: 'People and local shops on a small-town Indian street',
     },
     {
       id: 'local-shop-income',

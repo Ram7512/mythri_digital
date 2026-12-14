@@ -27,7 +27,7 @@
   grid-template-columns: minmax(0, 0.88fr) minmax(18rem, 1.12fr);
   align-items: end;
   gap: clamp(2rem, 7vw, 7rem);
-  margin-bottom: clamp(3.4rem, 7vw, 6.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
   background: transparent !important;
   color: inherit !important;
 }
@@ -40,6 +40,8 @@
   letter-spacing: -0.065em;
   line-height: 0.98;
 }
+
+.why-line-reveal__gold-word { color: #bd8a12; }
 
 .why-choose-us__header > p {
   max-width: 42rem;
@@ -87,12 +89,25 @@
 }
 
 .why-choose-us__problems-heading h3 {
+  position: relative;
   margin: 0;
-  color: #24344a;
+  padding-bottom: 0.35rem;
+  color: #17263d;
   font-size: clamp(1.65rem, 2.5vw, 2.45rem);
-  font-weight: 580;
-  letter-spacing: -0.045em;
+  font-weight: 660;
+  letter-spacing: -0.035em;
   line-height: 1.14;
+  text-wrap: balance;
+}
+
+.why-choose-us__problems-heading h3::after {
+  display: block;
+  width: 3.1rem;
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--why-gold), rgba(189, 138, 18, 0.12));
+  content: '';
 }
 
 .why-choose-us__stack {
@@ -258,7 +273,7 @@
 
 .why-solutions__content h3 {
   margin: 0.8rem 0 0;
-  color: #18283d;
+  color: var(--why-gold);
   font-size: clamp(2rem, 3vw, 3rem);
   font-weight: 620;
   letter-spacing: -0.055em;
@@ -291,7 +306,8 @@
 
 .why-solutions__item summary::-webkit-details-marker { display: none; }
 .why-solutions__item summary > svg:first-child { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; color: #1a775e; }
-.why-solutions__item summary span { flex: 1; }
+.why-solutions__item summary > span { flex: 1; color: #293a50; transition: color 220ms ease; }
+.why-solutions__item[open] summary > span { color: var(--why-gold); }
 .why-solutions__chevron { width: 1.1rem; height: 1.1rem; color: var(--why-gold); transition: transform 220ms ease; }
 .why-solutions__item[open] .why-solutions__chevron { transform: rotate(180deg); }
 .why-solutions__item > p { margin: 0; padding: 0 2.8rem 1.1rem; color: #56657a; font-size: 0.92rem; line-height: 1.6; }
@@ -327,7 +343,7 @@
 
 @media (max-width: 767px) {
   .why-choose-us-experience > div { padding-inline: 1rem; }
-  .why-choose-us__header { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.85rem; width: 100%; margin-bottom: 2.25rem; }
+  .why-choose-us__header { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.5rem; width: 100%; margin-bottom: 1.25rem; }
   .why-choose-us__heading-block,
   .why-choose-us__header > p { width: 100%; min-width: 0; }
   .why-choose-us__heading-block h2 { font-size: clamp(2.3rem, 10vw, 3.25rem); line-height: 1.04; }
